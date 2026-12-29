@@ -1,0 +1,32 @@
+{
+ "Gacaca6/hanobusappdev": {
+  "repo": "Gacaca6/hanobusappdev",
+  "commit": "3a9975fbf181376dab2ff99fca3feacf258314a5",
+  "when": "2026-12-29T08:25:13+00:00",
+  "result": "fixed",
+  "seconds": 116.9,
+  "calls": 4,
+  "summary": "Fixed clone URL and directory name so commands work as written.",
+  "pull_request": "https://github.com/Gacaca6/hanobusappdev/pull/1",
+  "promise": "The HanoBus dev server runs at http://localhost:3000",
+  "gaps": 2,
+  "why": "",
+  "file": "Gacaca6__hanobusappdev--2026-12-29T0825.json",
+  "visits": 2
+ },
+ "Gacaca6/PWAverse": {
+  "repo": "Gacaca6/PWAverse",
+  "commit": "d12d2631df1f565847d54dbdf88003a0878bd5be",
+  "when": "2026-12-29T08:28:20+00:00",
+  "result": "fixed",
+  "seconds": 115.4,
+  "calls": 3,
+  "summary": "Add Python 3 requirement before the local run command.",
+  "pull_request": "https://github.com/Gacaca6/PWAverse/pull/8",
+  "promise": "PWAverse runs at http://localhost:8080",
+  "gaps": 1,
+  "why": "",
+  "file": "Gacaca6__PWAverse--2026-12-29T0828.json",
+  "visits": 1
+ }
+}
