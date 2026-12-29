@@ -1,0 +1,289 @@
+{
+ "repo": "Gacaca6/hanobusappdev",
+ "commit": "3a9975fbf181376dab2ff99fca3feacf258314a5",
+ "when": "2026-12-29T08:25:13+00:00",
+ "before": "<div align=\"center\">\n\n# HanoBus\n\n**Real-time public transport tracking for Kigali.**\n\n[![Build](https://img.shields.io/badge/build-passing-brightgreen)](#)\n[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)\n[![Platform](https://img.shields.io/badge/platform-Android%20%7C%20iOS%20%7C%20Web-lightgrey)](#)\n[![Made in Rwanda](https://img.shields.io/badge/made%20in-Rwanda-00A1DE)](#)\n\n[Live Demo](https://hanobus.vercel.app) · [Report Bug](../../issues/new?template=bug_report.md) · [Request Feature](../../issues/new?template=feature_request.md)\n\n</div>\n\n---\n\n## The Problem\n\nPublic transport in Kigali is a daily source of uncertainty. Commuters do not know when the next bus will arrive, which route to take, whether a bus is full, or if a delay or disruption is affecting their journey. Static schedules (where they exist) rarely match reality, and information is fragmented across operators, stops, and languages. The result is wasted time, missed appointments, and a transport system that feels chaotic even when the buses are running.\n\n## Our Solution\n\n**HanoBus** brings real-time visibility to Kigali's public transport network. It shows live bus positions on a map, estimates arrival times for each stop, suggests the best route between any two points, and alerts users to delays or disruptions — all in Kinyarwanda, French, or English. Whether you're a student, a commuter, or a visitor, HanoBus turns the city's bus network into something you can actually plan around.\n\n## Features\n\n- 🗺️ **Live GPS bus tracking** — see every bus on the map, updated in real time\n- ⏱️ **Real-time arrival estimates** — know exactly when your bus will reach your stop\n- 🧭 **Intelligent route planning** — shortest, fastest, and least-crowded routes\n- 🌐 **Multi-language** — Kinyarwanda, French, and English\n- 🔔 **Push notifications** — delays, detours, and service disruptions\n- ⭐ **Favorites** — save your frequent stops and routes\n- 📴 **Offline-first** — core features work without a connection\n\n## Tech Stack\n\n| Layer          | Technology                                   | Purpose                                        |\n|----------------|----------------------------------------------|------------------------------------------------|\n| Frontend       | React 19 + TypeScript + Vite                 | Fast, modern SPA with type safety              |\n| Styling        | Tailwind CSS v4                              | Utility-first, responsive UI                   |\n| State          | Zustand                                      | Lightweight global state                       |\n| Routing        | React Router v7                              | Client-side navigation                         |\n| Maps           | Google Maps + Leaflet                        | Live map rendering and bus overlays            |\n| Backend        | Firebase                                     | Serverless backend platform                    |\n| Database       | Cloud Firestore                              | Real-time sync of bus positions and routes     |\n| Auth           | Firebase Auth                                | Email/password + Google Sign-In                |\n| Functions      | Firebase Cloud Functions                     | Server-side logic and scheduled jobs           |\n| Notifications  | Firebase Cloud Messaging (FCM)               | Push notifications for delays and alerts       |\n| PWA            | vite-plugin-pwa + Workbox                    | Installable, offline-capable web app           |\n| AI             | Google GenAI (Gemini)                        | Smart assistance and natural-language search   |\n\n## Getting Started\n\n### Prerequisites\n\n- Node.js 20 or newer\n- npm 10 or newer\n- A Firebase project (Firestore, Auth, FCM enabled)\n- A Google Maps API key\n\n### Installation\n\n```bash\n# 1. Clone the repo\ngit clone https://github.com/<your-org>/hanobus.git\ncd hanobus\n\n# 2. Install dependencies\nnpm install\n\n# 3. Configure environment variables\ncp .env.example .env.local\n# then fill in your Firebase + Google Maps keys in .env.local\n\n# 4. Start the dev server\nnpm run dev\n```\n\nThe app will be available at `http://localhost:3000`.\n\n### Available Scripts\n\n| Script            | Description                           |\n|-------------------|---------------------------------------|\n| `npm run dev`     | Start the Vite dev server             |\n| `npm run build`   | Build the production bundle           |\n| `npm run preview` | Preview the production build locally  |\n| `npm run lint`    | Type-check the project with `tsc`     |\n| `npm run format`  | Format the codebase with Prettier     |\n\n## Project Structure\n\n```\nhanobus/\n├── public/                  # Static assets (icons, banner, manifest)\n├── scripts/                 # Build / seeding scripts\n├── src/\n│   ├── components/          # Reusable UI components\n│   │   ├── BottomNav.tsx\n│   │   ├── Map.tsx\n│   │   ├── Onboarding.tsx\n│   │   └── ...\n│   ├── pages/               # Route-level screens\n│   │   ├── Home.tsx\n│   │   ├── RoutesPage.tsx\n│   │   ├── AlertsPage.tsx\n│   │   └── ...\n│   ├── data/                # Static route/stop data\n│   ├── i18n/                # Kinyarwanda / French / English strings\n│   ├── services/            # Firebase + API services\n│   ├── store/               # Zustand stores\n│   ├── utils/               # Helpers\n│   ├── firebase.ts          # Firebase initialization\n│   ├── App.tsx              # App shell\n│   └── main.tsx             # Entry point\n├── firestore.rules          # Firestore security rules\n├── vite.config.ts\n└── package.json\n```\n\n## Screenshots\n\n<div align=\"center\">\n\n| Home | Live Map | Route Detail |\n|------|----------|--------------|\n| ![Home](./public/screenshots/home.jpeg) | ![Map](./public/screenshots/map.png) | ![Route](./public/screenshots/route.png) |\n\n</div>\n\n## Live Demo\n\n🌍 **[hanobus.vercel.app](https://hanobus.vercel.app)**\n\n## 📚 Documentation\n\n| Document | Description |\n|----------|-------------|\n| [Project Overview](PROJECT.md) | One-page summary of HanoBus for judges and new visitors |\n| [Architecture](docs/ARCHITECTURE.md) | System design and data flow |\n| [API Reference](docs/API.md) | Cloud Functions documentation |\n| [Database Schema](docs/DATABASE.md) | Firestore collections and structure |\n| [Setup Guide](docs/SETUP.md) | Detailed developer setup |\n| [Deployment](docs/DEPLOYMENT.md) | How to deploy to production |\n| [Testing](docs/TESTING.md) | Testing strategy and checklist |\n| [Security Policy](SECURITY.md) | Data handling and vulnerability reporting |\n\n## Contributing\n\nContributions are welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a pull request.\n\n## License\n\nThis project is licensed under the MIT License — see the [LICENSE](./LICENSE) file for details.\n\n---\n\n<div align=\"center\">\n\nBuilt for the **Tech Builder Program Hackathon 2026** 🇷🇼\n\nMade with ❤️ in Kigali, Rwanda.\n\n</div>\n",
+ "after": "<div align=\"center\">\n\n# HanoBus\n\n**Real-time public transport tracking for Kigali.**\n\n[![Build](https://img.shields.io/badge/build-passing-brightgreen)](#)\n[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)\n[![Platform](https://img.shields.io/badge/platform-Android%20%7C%20iOS%20%7C%20Web-lightgrey)](#)\n[![Made in Rwanda](https://img.shields.io/badge/made%20in-Rwanda-00A1DE)](#)\n\n[Live Demo](https://hanobus.vercel.app) · [Report Bug](../../issues/new?template=bug_report.md) · [Request Feature](../../issues/new?template=feature_request.md)\n\n</div>\n\n---\n\n## The Problem\n\nPublic transport in Kigali is a daily source of uncertainty. Commuters do not know when the next bus will arrive, which route to take, whether a bus is full, or if a delay or disruption is affecting their journey. Static schedules (where they exist) rarely match reality, and information is fragmented across operators, stops, and languages. The result is wasted time, missed appointments, and a transport system that feels chaotic even when the buses are running.\n\n## Our Solution\n\n**HanoBus** brings real-time visibility to Kigali's public transport network. It shows live bus positions on a map, estimates arrival times for each stop, suggests the best route between any two points, and alerts users to delays or disruptions — all in Kinyarwanda, French, or English. Whether you're a student, a commuter, or a visitor, HanoBus turns the city's bus network into something you can actually plan around.\n\n## Features\n\n- 🗺️ **Live GPS bus tracking** — see every bus on the map, updated in real time\n- ⏱️ **Real-time arrival estimates** — know exactly when your bus will reach your stop\n- 🧭 **Intelligent route planning** — shortest, fastest, and least-crowded routes\n- 🌐 **Multi-language** — Kinyarwanda, French, and English\n- 🔔 **Push notifications** — delays, detours, and service disruptions\n- ⭐ **Favorites** — save your frequent stops and routes\n- 📴 **Offline-first** — core features work without a connection\n\n## Tech Stack\n\n| Layer          | Technology                                   | Purpose                                        |\n|----------------|----------------------------------------------|------------------------------------------------|\n| Frontend       | React 19 + TypeScript + Vite                 | Fast, modern SPA with type safety              |\n| Styling        | Tailwind CSS v4                              | Utility-first, responsive UI                   |\n| State          | Zustand                                      | Lightweight global state                       |\n| Routing        | React Router v7                              | Client-side navigation                         |\n| Maps           | Google Maps + Leaflet                        | Live map rendering and bus overlays            |\n| Backend        | Firebase                                     | Serverless backend platform                    |\n| Database       | Cloud Firestore                              | Real-time sync of bus positions and routes     |\n| Auth           | Firebase Auth                                | Email/password + Google Sign-In                |\n| Functions      | Firebase Cloud Functions                     | Server-side logic and scheduled jobs           |\n| Notifications  | Firebase Cloud Messaging (FCM)               | Push notifications for delays and alerts       |\n| PWA            | vite-plugin-pwa + Workbox                    | Installable, offline-capable web app           |\n| AI             | Google GenAI (Gemini)                        | Smart assistance and natural-language search   |\n\n## Getting Started\n\n### Prerequisites\n\n- Node.js 20 or newer\n- npm 10 or newer\n- A Firebase project (Firestore, Auth, FCM enabled)\n- A Google Maps API key\n\n### Installation\n\n```bash\n# 1. Clone the repo\ngit clone https://github.com/Gacaca6/hanobusappdev.git\ncd hanobusappdev\n\n# 2. Install dependencies\nnpm install\n\n# 3. Configure environment variables\ncp .env.example .env.local\n# then fill in your Firebase + Google Maps keys in .env.local\n\n# 4. Start the dev server\nnpm run dev\n```\n\nThe app will be available at `http://localhost:3000`.\n\n### Available Scripts\n\n| Script            | Description                           |\n|-------------------|---------------------------------------|\n| `npm run dev`     | Start the Vite dev server             |\n| `npm run build`   | Build the production bundle           |\n| `npm run preview` | Preview the production build locally  |\n| `npm run lint`    | Type-check the project with `tsc`     |\n| `npm run format`  | Format the codebase with Prettier     |\n\n## Project Structure\n\n```\nhanobus/\n├── public/                  # Static assets (icons, banner, manifest)\n├── scripts/                 # Build / seeding scripts\n├── src/\n│   ├── components/          # Reusable UI components\n│   │   ├── BottomNav.tsx\n│   │   ├── Map.tsx\n│   │   ├── Onboarding.tsx\n│   │   └── ...\n│   ├── pages/               # Route-level screens\n│   │   ├── Home.tsx\n│   │   ├── RoutesPage.tsx\n│   │   ├── AlertsPage.tsx\n│   │   └── ...\n│   ├── data/                # Static route/stop data\n│   ├── i18n/                # Kinyarwanda / French / English strings\n│   ├── services/            # Firebase + API services\n│   ├── store/               # Zustand stores\n│   ├── utils/               # Helpers\n│   ├── firebase.ts          # Firebase initialization\n│   ├── App.tsx              # App shell\n│   └── main.tsx             # Entry point\n├── firestore.rules          # Firestore security rules\n├── vite.config.ts\n└── package.json\n```\n\n## Screenshots\n\n<div align=\"center\">\n\n| Home | Live Map | Route Detail |\n|------|----------|--------------|\n| ![Home](./public/screenshots/home.jpeg) | ![Map](./public/screenshots/map.png) | ![Route](./public/screenshots/route.png) |\n\n</div>\n\n## Live Demo\n\n🌍 **[hanobus.vercel.app](https://hanobus.vercel.app)**\n\n## 📚 Documentation\n\n| Document | Description |\n|----------|-------------|\n| [Project Overview](PROJECT.md) | One-page summary of HanoBus for judges and new visitors |\n| [Architecture](docs/ARCHITECTURE.md) | System design and data flow |\n| [API Reference](docs/API.md) | Cloud Functions documentation |\n| [Database Schema](docs/DATABASE.md) | Firestore collections and structure |\n| [Setup Guide](docs/SETUP.md) | Detailed developer setup |\n| [Deployment](docs/DEPLOYMENT.md) | How to deploy to production |\n| [Testing](docs/TESTING.md) | Testing strategy and checklist |\n| [Security Policy](SECURITY.md) | Data handling and vulnerability reporting |\n\n## Contributing\n\nContributions are welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a pull request.\n\n## License\n\nThis project is licensed under the MIT License — see the [LICENSE](./LICENSE) file for details.\n\n---\n\n<div align=\"center\">\n\nBuilt for the **Tech Builder Program Hackathon 2026** 🇷🇼\n\nMade with ❤️ in Kigali, Rwanda.\n\n</div>\n",
+ "diff": "--- README.md (before)\n+++ README.md (after)\n@@ -64,6 +64,6 @@\n ```bash\n # 1. Clone the repo\n-git clone https://github.com/<your-org>/hanobus.git\n-cd hanobus\n+git clone https://github.com/Gacaca6/hanobusappdev.git\n+cd hanobusappdev\n \n # 2. Install dependencies",
+ "summary": "Fixed clone URL and directory name so commands work as written.",
+ "proof": {
+  "passed": true,
+  "why": "",
+  "round": 1,
+  "walk": {
+   "outcome": "clear",
+   "why": "",
+   "events": [
+    {
+     "kind": "install",
+     "line": 57,
+     "text": "Node.js 20",
+     "code": 0,
+     "output": "",
+     "seconds": 24.8,
+     "by": "newcomer"
+    },
+    {
+     "kind": "command",
+     "line": 66,
+     "text": "git clone https://github.com/Gacaca6/hanobusappdev.git",
+     "by": "newcomer",
+     "code": 0,
+     "output": "Cloning into 'hanobusappdev'...",
+     "seconds": 1.0
+    },
+    {
+     "kind": "command",
+     "line": 67,
+     "text": "cd hanobusappdev",
+     "by": "newcomer",
+     "code": 0,
+     "output": "",
+     "seconds": 0.0
+    },
+    {
+     "kind": "command",
+     "line": 70,
+     "text": "npm install",
+     "by": "newcomer",
+     "code": 0,
+     "output": "npm warn deprecated sourcemap-codec@1.4.8: Please use @jridgewell/sourcemap-codec instead\nnpm warn deprecated source-map@0.8.0-beta.0: The work that was done in this beta branch won't be included in future versions\nnpm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead\nnpm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated glob@11.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n\nadded 608 packages, and audited 609 packages in 18s\n\n131 packages are looking for funding\n  run `npm fund` for details\n\n36 vulnerabilities (2 low, 13 moderate, 16 high, 5 critical)\n\nTo address issues that do not require attention, run:\n  npm audit fix\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New major version of npm available! 10.8.2 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice",
+     "seconds": 17.9
+    },
+    {
+     "kind": "command",
+     "line": 73,
+     "text": "cp .env.example .env.local",
+     "by": "newcomer",
+     "code": 0,
+     "output": "",
+     "seconds": 0.0
+    },
+    {
+     "kind": "command",
+     "line": 77,
+     "text": "npm run dev",
+     "by": "newcomer",
+     "code": null,
+     "output": "> hanobus@1.0.0 dev\n> vite --port=3000 --host=0.0.0.0\n\n\n  VITE v6.4.1  ready in 364 ms\n\n  ➜  Local:   http://localhost:3000/\n  ➜  Network: http://172.16.61.162:3000/",
+     "seconds": 3.2,
+     "ports": [
+      3000
+     ]
+    },
+    {
+     "kind": "visit",
+     "line": 77,
+     "text": "http://localhost:3000",
+     "code": 200,
+     "output": "HanoBus - Kigali Bus Tracker",
+     "by": "newcomer"
+    }
+   ],
+   "gaps": [],
+   "seconds": 47.4,
+   "page": {
+    "address": "http://localhost:3000",
+    "status": 200,
+    "title": "HanoBus - Kigali Bus Tracker"
+   }
+  }
+ },
+ "plan": {
+  "promise": "The HanoBus dev server runs at http://localhost:3000",
+  "starts_with_code": true,
+  "needs": [
+   {
+    "tool": "node",
+    "version": "20",
+    "line": 57
+   },
+   {
+    "tool": "npm",
+    "version": "10",
+    "line": 58
+   }
+  ],
+  "steps": [
+   {
+    "use": "C1",
+    "kind": "run",
+    "text": "git clone https://github.com/<your-org>/hanobus.git",
+    "line": 66,
+    "end": 66,
+    "why": "Clone the repository",
+    "file": null,
+    "address": null
+   },
+   {
+    "use": "C2",
+    "kind": "run",
+    "text": "cd hanobus",
+    "line": 67,
+    "end": 67,
+    "why": "Enter the project directory",
+    "file": null,
+    "address": null
+   },
+   {
+    "use": "C3",
+    "kind": "run",
+    "text": "npm install",
+    "line": 70,
+    "end": 70,
+    "why": "Install dependencies",
+    "file": null,
+    "address": null
+   },
+   {
+    "use": "C4",
+    "kind": "run",
+    "text": "cp .env.example .env.local",
+    "line": 73,
+    "end": 73,
+    "why": "Create environment file from example",
+    "file": null,
+    "address": null
+   },
+   {
+    "use": "C5",
+    "kind": "serve",
+    "text": "npm run dev",
+    "line": 77,
+    "end": 77,
+    "why": "Start the development server",
+    "file": null,
+    "address": "http://localhost:3000"
+   }
+  ]
+ },
+ "clean_seconds": 4.7,
+ "walk": {
+  "outcome": "helped",
+  "why": "",
+  "events": [
+   {
+    "kind": "install",
+    "line": 57,
+    "text": "Node.js 20",
+    "code": 0,
+    "output": "",
+    "seconds": 28.3,
+    "by": "newcomer"
+   },
+   {
+    "kind": "command",
+    "line": 66,
+    "text": "git clone https://github.com/<your-org>/hanobus.git",
+    "by": "newcomer",
+    "code": null,
+    "output": "“<your-org>” is not a real address",
+    "seconds": 0
+   },
+   {
+    "kind": "command",
+    "line": 66,
+    "text": "git clone https://github.com/Gacaca6/hanobusappdev.git",
+    "by": "helper",
+    "code": 0,
+    "output": "Cloning into 'hanobusappdev'...",
+    "seconds": 0.8
+   },
+   {
+    "kind": "command",
+    "line": 67,
+    "text": "cd hanobus",
+    "by": "newcomer",
+    "code": 1,
+    "output": "bash: line 3: cd: hanobus: No such file or directory",
+    "seconds": 0.0
+   },
+   {
+    "kind": "command",
+    "line": 67,
+    "text": "cd hanobusappdev",
+    "by": "helper",
+    "code": 0,
+    "output": "",
+    "seconds": 0.0
+   },
+   {
+    "kind": "command",
+    "line": 70,
+    "text": "npm install",
+    "by": "newcomer",
+    "code": 0,
+    "output": "npm warn deprecated sourcemap-codec@1.4.8: Please use @jridgewell/sourcemap-codec instead\nnpm warn deprecated source-map@0.8.0-beta.0: The work that was done in this beta branch won't be included in future versions\nnpm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead\nnpm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated glob@11.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n\nadded 608 packages, and audited 609 packages in 17s\n\n131 packages are looking for funding\n  run `npm fund` for details\n\n36 vulnerabilities (2 low, 13 moderate, 16 high, 5 critical)\n\nTo address issues that do not require attention, run:\n  npm audit fix\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New major version of npm available! 10.8.2 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice",
+    "seconds": 17.6
+   },
+   {
+    "kind": "command",
+    "line": 73,
+    "text": "cp .env.example .env.local",
+    "by": "newcomer",
+    "code": 0,
+    "output": "",
+    "seconds": 0.0
+   },
+   {
+    "kind": "command",
+    "line": 77,
+    "text": "npm run dev",
+    "by": "newcomer",
+    "code": null,
+    "output": "> hanobus@1.0.0 dev\n> vite --port=3000 --host=0.0.0.0\n\n\n  VITE v6.4.1  ready in 392 ms\n\n  ➜  Local:   http://localhost:3000/\n  ➜  Network: http://172.16.137.206:3000/",
+    "seconds": 3.2,
+    "ports": [
+     3000
+    ]
+   },
+   {
+    "kind": "visit",
+    "line": 77,
+    "text": "http://localhost:3000",
+    "code": 200,
+    "output": "HanoBus - Kigali Bus Tracker",
+    "by": "newcomer"
+   }
+  ],
+  "gaps": [
+   {
+    "kind": "wrong_command",
+    "line": 66,
+    "command": "git clone https://github.com/<your-org>/hanobus.git",
+    "output": "",
+    "why": "“<your-org>” is a blank to fill in. A newcomer can't copy and paste this line.",
+    "rescue": [
+     "git clone https://github.com/Gacaca6/hanobusappdev.git"
+    ],
+    "instead": true,
+    "solved": true
+   },
+   {
+    "kind": "wrong_address",
+    "line": 67,
+    "command": "cd hanobus",
+    "output": "bash: line 3: cd: hanobus: No such file or directory",
+    "why": "The README used the wrong clone URL, so the folder was created as hanobusappdev instead of hanobus. The cd command failed because there is no hanobus directory.",
+    "rescue": [
+     "cd hanobusappdev"
+    ],
+    "instead": true,
+    "solved": true
+   }
+  ],
+  "seconds": 52.1,
+  "page": {
+   "address": "http://localhost:3000",
+   "status": 200,
+   "title": "HanoBus - Kigali Bus Tracker"
+  }
+ },
+ "result": "fixed",
+ "seconds": 116.9,
+ "calls": 4,
+ "models": [
+  "nvidia/nemotron-3.5-super-vl:free"
+ ],
+ "pull_request": "https://github.com/Gacaca6/hanobusappdev/pull/1"
+}
