@@ -132,6 +132,20 @@ class Diary:
         file.write_text(json.dumps(latest, ensure_ascii=False, indent=1), "utf-8")
         return name
 
+    def update(self, story: dict) -> None:
+        """Save something learned after the visit, such as the address of its pull request."""
+        latest = json.loads((self.folder / "latest.json").read_text("utf-8"))
+        entry = latest[story["repo"]]
+        entry.update(summary(story))
+        (self.folder / "visits" / entry["file"]).write_text(json.dumps(story, ensure_ascii=False, indent=1), "utf-8")
+        (self.folder / "latest.json").write_text(json.dumps(latest, ensure_ascii=False, indent=1), "utf-8")
+
+    def unsent(self, repo: str) -> dict | None:
+        last = self.last(repo)
+        if not last or last["result"] != "fixed" or last.get("pull_request"):
+            return None
+        return json.loads((self.folder / "visits" / last["file"]).read_text("utf-8"))
+
     def due(self, repo: str, commit: str, days: int = 7) -> bool:
         """New code, or a week without a look: things outside a project change too."""
         last = self.last(repo)

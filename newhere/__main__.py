@@ -50,14 +50,18 @@ def night(settings: dict, hub: GitHub, model: Model, computer: Newcomer, diary: 
             info = _allowed(hub.repo(repo), settings)
             branch = info["default_branch"]
             commit = hub.head(repo, branch)
-            if issue is None and not diary.due(repo, commit):
-                continue
             path, text = hub.readme(repo, commit)
-            story = visit(repo, commit, text, computer, model)
+            if issue is None and not diary.due(repo, commit):
+                story = diary.unsent(repo)  # proven earlier, but the pull request did not get out
+                if not story:
+                    continue
+            else:
+                story = visit(repo, commit, text, computer, model)
+                diary.add(story)
             if story["result"] == "fixed" and issue is None:
                 title, body = pull_request(story, settings["site"])
                 story["pull_request"] = hub.suggest(repo, branch, commit, path, story["after"], title, body)
-            diary.add(story)
+                diary.update(story)
             if issue is not None:
                 _answer(settings, hub, issue, reply(story, settings["site"]))
         except OutOfCalls as tired:

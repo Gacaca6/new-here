@@ -1,8 +1,10 @@
+import tempfile
 import unittest
+from pathlib import Path
 
 from newhere import fix, plan, tools
 from newhere.model import read_json
-from newhere.night import asked
+from newhere.night import Diary, asked
 from newhere.readme import parse, placeholder
 from newhere.walk import Gap, check_advice
 
@@ -141,6 +143,21 @@ class Answers(unittest.TestCase):
     def test_requests(self):
         issues = [{"number": 1, "title": "Try mine", "body": "https://github.com/a/b.git"}, {"number": 2, "title": "hi", "body": None}, {"number": 3, "title": "github.com/c/d", "body": "please"}]
         self.assertEqual(asked(issues), [(1, "a/b"), (3, "c/d")])
+
+
+class Remembering(unittest.TestCase):
+    def test_a_proven_fix_is_sent_once(self):
+        story = {"repo": "a/b", "commit": "1", "when": "2026-12-29T01:00:00+00:00", "result": "fixed", "plan": {"promise": "x"}, "walk": {"gaps": [1], "why": ""}}
+        with tempfile.TemporaryDirectory() as folder:
+            diary = Diary(Path(folder))
+            diary.add(story)
+            waiting = diary.unsent("a/b")
+            self.assertEqual(waiting["repo"], "a/b")
+            waiting["pull_request"] = "https://github.com/a/b/pull/1"
+            diary.update(waiting)
+            self.assertIsNone(diary.unsent("a/b"))
+            self.assertEqual(diary.last("a/b")["visits"], 1)
+            self.assertIsNone(diary.unsent("never/seen"))
 
 
 class Answering(unittest.TestCase):
