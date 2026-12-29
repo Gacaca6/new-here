@@ -72,7 +72,7 @@ footer a { display: inline-block; padding: .3rem 0; }
 .page { margin-top: 1.1rem; background: var(--sheet); border: 1.5px solid var(--print); padding: 1rem 0; font: .875rem/1.65 "Code", ui-monospace, Consolas, monospace; }
 .row { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) minmax(0, 19rem); column-gap: .9rem; }
 .row > i { font-style: normal; text-align: right; color: oklch(62% 0.03 262); user-select: none; }
-.row > span { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.65em; }
+.row > span { align-self: start; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.65em; }
 .row.typed > span { background: oklch(95.5% 0.025 240); }
 .row.gap > span { background: var(--red-wash); text-decoration: underline wavy var(--red) 1.5px; text-underline-offset: .3em; }
 .note { grid-column: 3; font: 1.5rem/1.02 "Pen", cursive; color: var(--red); padding: 0 1rem .7rem .2rem; margin: -.1rem 0 0; }

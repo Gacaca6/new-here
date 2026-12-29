@@ -176,7 +176,7 @@ class Scratch(Computer):
 
     def close(self) -> None:
         if self.home:
-            self.sh("kill $(cat ~/.nh/hold) $(cat ~/.nh/pid) 2>/dev/null; true")
+            self.sh("kill $(cat ~/.nh/hold) -- -$(cat ~/.nh/pid) 2>/dev/null; kill -- -$(cat ~/.nh/pid) 2>/dev/null; true")
             shutil.rmtree(self.home, ignore_errors=True)
             self.home = ""
 
