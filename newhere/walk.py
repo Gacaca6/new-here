@@ -255,7 +255,7 @@ class Walker:
         if have.strip():
             return True
         result = self.computer.type(tools.recipe(tool, version), self.step_limit)
-        self.walk.events.append({"kind": "install", "line": line, "text": f"{tool.name} {version or ''}".strip(), "code": result.code,
+        self.walk.events.append({"kind": "install", "line": line, "text": tool.name if not version or tool.name.endswith(f" {version}") else f"{tool.name} {version}", "code": result.code,
                                  "output": result.output[-600:] if result.code else "", "seconds": result.seconds, "by": "newcomer" if declared else "helper"})
         return result.code == 0 or self._stop(f"{tool.name} could not be installed on the test computer.")
 

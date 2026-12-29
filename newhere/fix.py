@@ -53,6 +53,10 @@ def apply(readme: Readme, answer: dict, gaps: list[Gap], worked: list[str]) -> t
         else:
             first = int(edit.get("after", -1)) + 1
             last = first - 1
+            above = next((line for line in reversed(lines[:last]) if line.strip()), "")
+            below = next((line for line in lines[last:] if line.strip()), "")
+            if above.rstrip().endswith(":") and below.lstrip().startswith("```") and not (text[0].startswith("```") or lines[last - 1].startswith("```")):
+                raise NotAllowed(f"Line {last} introduces the commands below it. Put new sentences before the line that ends with a colon.")
         if not (1 <= first <= len(lines) + 1 and first - 1 <= last <= len(lines)):
             raise NotAllowed(f"Lines {first} to {last} are not in the README.")
         spans.append((first, last, text))

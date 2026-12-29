@@ -145,6 +145,15 @@ class Answers(unittest.TestCase):
         self.assertEqual(asked(issues), [(1, "a/b"), (3, "c/d")])
 
 
+class Placing(unittest.TestCase):
+    def test_a_sentence_does_not_cut_a_line_off_from_its_commands(self):
+        page = parse("Intro.\n\nClone and serve:\n\n```bash\nls\n```\n")
+        with self.assertRaises(fix.NotAllowed):
+            fix.apply(page, {"edits": [{"after": 3, "text": "You need Python 3."}]}, [], [])
+        new, _ = fix.apply(page, {"edits": [{"after": 1, "text": "You need Python 3."}]}, [], [])
+        self.assertIn("Intro.\nYou need Python 3.", new)
+
+
 class Remembering(unittest.TestCase):
     def test_a_proven_fix_is_sent_once(self):
         story = {"repo": "a/b", "commit": "1", "when": "2026-12-29T01:00:00+00:00", "result": "fixed", "plan": {"promise": "x"}, "walk": {"gaps": [1], "why": ""}}
