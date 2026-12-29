@@ -6,7 +6,7 @@ const clamp = (x) => Math.min(1, Math.max(0, x)), out = (x) => 1 - (1 - clamp(x)
 const show = (s, on) => { $(s).style.visibility = on ? 'visible' : 'hidden' }, esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 const README = ['### Installation', '', '```bash', '# 1. Clone the repo', 'git clone https://github.com/<your-org>/hanobus.git', 'cd hanobus', '', '# 2. Install dependencies', 'npm install', '', '# 3. Configure environment variables', 'cp .env.example .env.local', '# then fill in your Firebase + Google M…', '', '# 4. Start the dev server', 'npm run dev', '```']
 const FIX = { 66: 'git clone https://github.com/Gacaca6/hanobusappdev.git', 67: 'cd hanobusappdev' }
-$('#lines').innerHTML = README.map((l, i) => `<div data-n="${62 + i}"><i>${62 + i}</i><span class="in">${esc(l)}</span></div>`).join('') + '<p class="pen" id="n1" style="left:470px;top:62px">This is a blank!</p><p class="pen" id="n2" style="left:330px;top:206px">No such folder.</p>'
+$('#lines').innerHTML = README.map((l, i) => `<div data-n="${62 + i}"><i>${62 + i}</i><span class="in">${esc(l)}</span></div>`).join('') + '<p class="pen" id="n1" style="left:470px;top:62px">This is a blank!</p><p class="pen" id="n2" style="left:380px;top:218px">No such folder.</p>'
 const CMDS = ['git clone https://github.com/…', 'cd hanobus', 'npm install', 'cp .env.example .env.local', 'npm run dev']
 $('#page').innerHTML += CMDS.map((c, i) => `<div class="cmd" style="top:${80 + i * 106}px"><b>C${i + 1}</b>${c}</div>`).join('')
 const ANS = [['{"use": "C1"}', 'on the page', 1], ['{"use": "C2"}', 'on the page', 1], ['{"use": "yarn install"}', 'refused: not on the page', 0], ['{"use": "C3"}', 'on the page', 1]]
@@ -47,7 +47,7 @@ window.seek = (t) => {
     $('#term').innerHTML = terminal(t)
     const w = both((t - W) / .75); $('#wipe').style.display = t > W && t < SECOND ? '' : 'none'; $('#wipe').style.width = `${100 * w}%`; $('#wipe').style.setProperty('--x', w)
     $('#gone').style.opacity = clamp((t - W - .75) / .2) * (1 - clamp((t - SECOND + .3) / .25)); $('#gone').style.display = t < SECOND ? '' : 'none'
-    $('#pcname').textContent = t < W + .8 ? 'An empty computer' : 'The same computer, empty again'; $('#speed').textContent = t > T['04'] + 1 ? 'real run, shortened and sped up' : ''
+    $('#pcname').textContent = t < W + .8 ? 'An empty computer' : 'The same one, wiped'; $('#speed').textContent = t > T['04'] + 1 ? 'a real run, shortened and sped up' : ''
   }
   // pull request
   show('#pr', t >= T['09'] + .9 && t < T['10'] - .1); $('.window').style.transform = `translateY(${1000 * (1 - out((t - T['09'] - .9) / .7))}px)`
@@ -61,7 +61,7 @@ window.seek = (t) => {
   if (t >= T['11'] - .1 && t < T['12'] - .1) {
     const u = t - T['11']; $('#keeps').style.opacity = out((u + .1) / .4); $('#forgets').style.opacity = out((u - 1.2) / .4)
     $('#diary').innerHTML = ['29 Dec  hanobusappdev', '29 Dec  PWAverse', 'Tonight, 02:15 …'].slice(0, Math.floor(clamp((u - 1) / 2.4) * 3.99)).map((d) => `<li class="pen">${d}</li>`).join('')
-    const loop = Math.max(0, u - 1.7) % 1.7, rows = CMDS.map((c) => c.replace('…', 'you/yours')).slice(0, Math.floor(loop / .22)); $('#mini').textContent = loop > 1.35 ? '' : rows.map((r) => '$ ' + r).join('\n')
+    const loop = Math.max(0, u - 1.7) % 1.7, rows = CMDS.map((c) => c.replace('…', 'you/yours').replace('hanobus', 'yours')).slice(0, Math.floor(loop / .22)); $('#mini').textContent = loop > 1.35 ? '' : rows.map((r) => '$ ' + r).join('\n')
   }
   // goodbye
   show('#bye', t >= T['12'] - .1); const g = out((t - T['12'] + .1) / .6); $('#bye .badge').style.transform = `translateX(${-900 * (1 - g)}px) rotate(-3deg)`

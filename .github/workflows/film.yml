@@ -1,0 +1,24 @@
+name: film
+on:
+  push:
+    branches: [film]
+    paths: [film/**, "!film/script.json", "!film/voice.py"]
+permissions:
+  contents: read
+jobs:
+  film:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg && pip install -q numpy soundfile
+      - run: |
+          python3 -m http.server 4190 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1; cd film
+          for p in 0 1 2 3; do node render.mjs $p 4 & done; wait
+          ls frames | wc -l; python3 mix.py
+          ffmpeg -y -v error -framerate 30 -i frames/%05d.jpg -i mix.wav -vf format=yuv420p -c:v libx264 -preset slow -crf 19 -tune animation -af loudnorm=I=-15:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 160k -movflags +faststart -shortest new-here.mp4
+          ffmpeg -y -v error -i new-here.mp4 -vf "fps=1/2.6,scale=480:-1,tile=5x5:padding=6" -frames:v 1 sheet.jpg
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height -of csv=p=0 new-here.mp4; ffmpeg -hide_banner -i new-here.mp4 -af volumedetect -f null - 2>&1 | grep volume
+      - uses: actions/upload-artifact@v4
+        with: { name: film, path: "film/new-here.mp4\nfilm/new-here.srt\nfilm/sheet.jpg\nfilm/film.json", retention-days: 3 }

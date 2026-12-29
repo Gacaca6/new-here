@@ -12,20 +12,21 @@ h3 { font-size: 34px; font-weight: 650; margin: 0; } h3 small { font-size: 28px;
 #sheet td { padding: 24px 24px 18px; border-bottom: 2px solid var(--rule); } #sheet td + td, #sheet th + th { border-left: 2px solid var(--rule); }
 .pen { font: 56px/1 "Pen", cursive; color: var(--pen); }
 #readme { position: absolute; left: 70px; top: 60px; width: 850px; }
-#lines { margin-top: 18px; background: var(--sheet); border: 3px solid var(--print); height: 740px; font: 25px/1.6 "Code", monospace; padding: 18px 0; position: relative; }
-#lines div { display: grid; grid-template-columns: 66px 1fr; gap: 16px; white-space: pre; position: relative; height: 40px; }
+#lines { margin-top: 18px; background: var(--sheet); border: 3px solid var(--print); height: 740px; font: 22.5px/40px "Code", monospace; padding: 18px 0; position: relative; }
+#lines div { display: grid; grid-template-columns: 54px 1fr; gap: 16px; white-space: pre; position: relative; height: 40px; }
 #lines i { font-style: normal; text-align: right; color: oklch(62% .03 262); }
 #lines .in { justify-self: stretch; }
-#lines .pen { position: absolute; font-size: 52px; color: var(--red); white-space: normal; }
+#lines .pen { position: absolute; font-size: 48px; margin: 0; color: var(--red); white-space: normal; }
+#pc h3 { white-space: nowrap; } #pc h3 small { font-size: 25px; }
 #pc { position: absolute; left: 980px; top: 60px; width: 870px; }
 #term { margin: 18px 0 0; height: 740px; background: oklch(25% .035 262); color: oklch(95% .01 105); font: 25px/1.55 "Code", monospace; padding: 24px 30px; white-space: pre-wrap; overflow: hidden; border-radius: 14px; }
 #term .bad { color: oklch(76% .14 30); } #term .ok { color: oklch(82% .13 155); } #term .help { color: oklch(87% .12 90); } #term .cur { background: oklch(95% .01 105); color: transparent; }
 #wipe { position: absolute; top: 60px; height: 788px; left: 0; width: 100%; background: oklch(25% .035 262); border-radius: 14px; }
 #wipe::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 34px; background: var(--sheet); border-radius: 8px; box-shadow: 0 0 0 3px var(--print); }
 #gone { position: absolute; left: 0; right: 0; top: 380px; text-align: center; font: 150px/1 "Pen", cursive; color: oklch(95% .01 105); }
-.window { position: absolute; left: 330px; top: 60px; width: 1260px; height: 800px; overflow: hidden; border: 3px solid var(--print); border-radius: 14px; background: #fff; }
-.window img { width: 1260px; display: block; margin-top: -178px; }
-#film .stamp { position: absolute; right: 190px; top: 560px; font-size: 62px; max-width: none; border-width: 8px; border-radius: 18px; padding: 18px 40px 22px; background: var(--green-wash); rotate: none; margin: 0; }
+.window { position: absolute; left: 210px; top: 60px; width: 1500px; height: 775px; overflow: hidden; border: 3px solid var(--print); border-radius: 14px; background: #fff; }
+.window img { width: 1500px; display: block; margin-top: -212px; }
+#film .stamp { position: absolute; right: 130px; top: 610px; font-size: 62px; max-width: none; border-width: 8px; border-radius: 18px; padding: 18px 40px 22px; background: var(--green-wash); rotate: none; margin: 0; }
 #page, #ai { position: absolute; top: 130px; width: 860px; } #page { left: 90px; } #ai { left: 1010px; }
 .cmd, .ans { position: absolute; left: 0; right: 0; height: 84px; display: flex; align-items: center; gap: 24px; font: 29px "Code", monospace; padding: 0 26px; border-radius: 10px; }
 .cmd { background: var(--sheet); border: 3px solid var(--rule); } .cmd b { color: var(--pen); } .ans { justify-content: space-between; background: oklch(96% .02 264); }
