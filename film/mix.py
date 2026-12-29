@@ -28,4 +28,3 @@ mix = voice / np.abs(voice).max() * .85 + tune / np.abs(tune).max() * .15 * duck
 mix = mix[:N]; mix[-SR // 2:] *= np.linspace(1, 0, SR // 2); sf.write('mix.wav', np.clip(mix, -1, 1), SR)
 def stamp(s): return f'{int(s // 3600):02}:{int(s // 60 % 60):02}:{int(s % 60):02},{int(s * 1000 % 1000):03}'
 open('new-here.srt', 'w', encoding='utf8').write('\n'.join(f'{i}\n{stamp(a)} --> {stamp(b)}\n{x}\n' for i, (a, b, x) in enumerate(F['caps'], 1)))
-# Tue Dec 29 11:45:02 SAST 2026
