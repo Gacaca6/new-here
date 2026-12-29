@@ -1,0 +1,21 @@
+name: voice
+on:
+  push:
+    branches: [film]
+    paths: [film/script.json, film/voice.py]
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults: { run: { working-directory: film } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q kokoro-onnx soundfile
+      - run: |
+          for f in kokoro-v1.0.onnx voices-v1.0.bin; do curl -sSfLO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done
+          python voice.py
+          rm *.onnx *.bin
+          git config user.name Gacaca6; git config user.email 180510256+Gacaca6@users.noreply.github.com
+          git add audio && git commit -qm "Narration" && git push
