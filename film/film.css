@@ -21,10 +21,11 @@ h3 { font-size: 34px; font-weight: 650; margin: 0; } h3 small { font-size: 28px;
 #pc { position: absolute; left: 980px; top: 60px; width: 870px; }
 #term { margin: 18px 0 0; height: 740px; background: oklch(25% .035 262); color: oklch(95% .01 105); font: 25px/1.55 "Code", monospace; padding: 24px 30px; white-space: pre-wrap; overflow: hidden; border-radius: 14px; }
 #term .bad { color: oklch(76% .14 30); } #term .ok { color: oklch(82% .13 155); } #term .help { color: oklch(87% .12 90); } #term .cur { background: oklch(95% .01 105); color: transparent; }
-#wipe { position: absolute; top: 60px; height: 788px; left: 0; width: 100%; background: oklch(25% .035 262); border-radius: 14px; }
+#readme h3, #pc h3 { line-height: 50px; }
+#wipe { position: absolute; top: 68px; height: 740px; left: 0; width: 100%; background: oklch(25% .035 262); border-radius: 14px; }
 #wipe::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 34px; background: var(--sheet); border-radius: 8px; box-shadow: 0 0 0 3px var(--print); }
 #gone { position: absolute; left: 0; right: 0; top: 380px; text-align: center; font: 150px/1 "Pen", cursive; color: oklch(95% .01 105); }
-.window { position: absolute; left: 210px; top: 60px; width: 1500px; height: 775px; overflow: hidden; border: 3px solid var(--print); border-radius: 14px; background: #fff; }
+.window { position: absolute; left: 210px; top: 60px; width: 1500px; height: 765px; overflow: hidden; border: 3px solid var(--print); border-radius: 14px; background: #fff; }
 .window img { width: 1500px; display: block; margin-top: -212px; }
 #film .stamp { position: absolute; right: 130px; top: 610px; font-size: 62px; max-width: none; border-width: 8px; border-radius: 18px; padding: 18px 40px 22px; background: var(--green-wash); rotate: none; margin: 0; }
 #page, #ai { position: absolute; top: 130px; width: 860px; } #page { left: 90px; } #ai { left: 1010px; }
