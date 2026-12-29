@@ -28,7 +28,7 @@ An AI model reads the page and writes the sentences. Code keeps it honest:
 | Sprite | Job |
 |---|---|
 | `new-here` | Remembers. Keeps the diary, asks the model, talks to GitHub. Asleep except at night. |
-| `newcomer` | Forgets. Its disk is ephemeral, so each cold stop throws everything away and each start comes from a clean checkpoint. It is back in about four seconds. |
+| `newcomer` | Forgets. Its disk is ephemeral, so each cold stop throws everything away and each start comes from a clean checkpoint. It is back in about five seconds. |
 
 - `new-here` starts, stops and types on `newcomer` through **service grants**. There is no Fly.io token on either computer.
 - GitHub and OpenRouter are **connectors**. Their keys stay outside both computers, and `newcomer`, which runs strangers' code, can't reach them.
@@ -36,7 +36,7 @@ An AI model reads the page and writes the sentences. Code keeps it honest:
 
 ## Try the code
 
-The tests need Python 3.11 or newer and nothing else. On Linux they also drive a real terminal in a temporary folder.
+The tests need Python 3.12 or newer and nothing else. On Linux they also drive a real terminal in a temporary folder.
 
 ```bash
 git clone https://github.com/Gacaca6/new-here.git
