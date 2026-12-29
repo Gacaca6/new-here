@@ -47,13 +47,16 @@ function home(diary) {
       el("div", {},
         el("p", { className: "lead" }, "Every night is my first day on your project."),
         el("p", { className: "about" }, "I follow your README on a clean computer and type only what it says. Where I get stuck, a newcomer would too. I write the missing line, wipe the computer, and follow the corrected README from the top. If that works, I send you the fix. Then I forget everything."),
-        el("a", { className: "ask", href: ask }, "Ask me to try yours"),
+        el("a", { className: "ask", href: ask }, "Ask me to try yours"), " ", el("a", { className: "watch", href: "film.mp4" }, "Watch my first day (1 minute)"),
         el("small", {}, "This opens a request on GitHub. I read requests at night and answer there. Public projects only."))),
     el("section", { className: "sheet" },
       el("header", {}, el("h2", {}, "Visitors, please sign in"), el("p", {}, `${count(total, "visit")} to ${count(visits.length, "project")}. All by me.`)),
       el("table", { className: "log" },
         el("thead", {}, el("tr", {}, ["Date", "Visiting", "What the README promises", "Been here before?", "Got stuck", "How it ended"].map((t) => el("th", { scope: "col" }, t)))),
-        el("tbody", {}, rows))));
+        el("tbody", {}, rows))),
+    el("section", { className: "sheet" },
+      el("header", {}, el("h2", {}, "My first day, in one minute")),
+      el("video", { controls: true, preload: "none", poster: "film.jpg", src: "film.mp4", width: 1920, height: 1080, ariaLabel: "Film of a visit, with captions" })));
   document.title = "New Here";
 }
 const cell = (label, value, className) => {

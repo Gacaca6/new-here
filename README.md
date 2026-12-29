@@ -2,7 +2,7 @@
 
 **An agent that follows your README on a clean computer, finds where a newcomer gets stuck, and proves the fix.**
 
-[Open the diary](https://gacaca6.github.io/new-here/) · [Ask it to try your project](https://github.com/Gacaca6/new-here/issues/new?template=try-mine.md)
+[Open the diary](https://gacaca6.github.io/new-here/) · [Watch the one-minute film](https://gacaca6.github.io/new-here/film.mp4) · [Ask it to try your project](https://github.com/Gacaca6/new-here/issues/new?template=try-mine.md)
 
 You can't test your own README. You already have the tools, the folder and the settings, so every step works for you. A newcomer gets one chance, and most of them leave without telling you what broke.
 
