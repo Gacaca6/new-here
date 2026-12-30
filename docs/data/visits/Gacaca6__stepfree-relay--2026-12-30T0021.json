@@ -1,0 +1,260 @@
+{
+ "repo": "Gacaca6/stepfree-relay",
+ "commit": "8a2790f2b6bb71a4677ba02f9c3b3f77d52538aa",
+ "when": "2026-12-30T00:21:58+00:00",
+ "before": "# StepFree Relay\n\nAn elevator outage can break an essential connection inside a station even when the train still runs. StepFree Relay lets someone planning a trip compare the usual step-free route against the current availability of the elevators along it. New York City's MTA describes how even a brief elevator outage can affect a trip. [MTA report](https://www.mta.info/document/128921)\n\nThe included network is fictional. It tests the routing behavior with known results and does not use live transit data.\n\n## Run locally\n\nUse Node.js 20 or later.\n\n```sh\nnpm ci\nnpm test\nnpm run build\npython -m http.server 8700 --bind 127.0.0.1 --directory dist\n```\n\nOpen `http://127.0.0.1:8700` in a current browser. The engine and routing both run inside the tab. The static server only delivers the files.\n\n## Try the demo\n\n1. Start with the Union transfer elevator out of service. Civic Clinic takes 25 minutes through Riverside. Open the route comparison to see the 18-minute route that normally uses Union.\n2. Mark Union as in service. The shorter route returns.\n3. Reset to the Union outage, then mark Civic's street elevator as out of service or unconfirmed. The clinic has no confirmed step-free route. The recovery panel shows that restoring or confirming Civic alone would reopen the route through Riverside. Switch to East Library to see a journey that does not depend on the Civic elevator.\n\n## How it uses Relate\n\nRelate runs in memory inside each browser tab. The fictional network is seeded from `src/network.js` by `src/graph.js` on load, so there is no persistent graph file or directory to supply. The demo shows the seeded graph through its computed routes.\n\nStops and station levels are Relate nodes. Each directed path segment stores the walking or travel time, instructions, whether it is step-free, and the elevator it requires, if applicable. Cypher enumerates candidate paths, removes those with stairs or unavailable elevators, and ranks the remainder by total travel time. The same query with every elevator available supplies the baseline. The app can then name the exact assets that invalidate the usual path.\n\nIf no route is confirmed, a separate query mode allows candidate step-free paths with unavailable elevators and ranks them by the fewest distinct elevators that need restoring or confirming. Estimated travel time breaks ties. The result is shown as a recovery plan.\n\nThe demo uses Relate's browser WebAssembly package, version 1.2.0. It does not require a model, credentials, external databases, or network calls after the static files load. The transit graph, app, and tests were built with coding assistance from OpenAI Codex. The synthetic data carries no live operational information.\n\n[Relate](https://github.com/relatedb/relate) is distributed under the Apache 2.0 license. The applicable license is included in `third-party/relate-LICENSE.txt` and copied into the demo build with the engine.\n",
+ "after": "# StepFree Relay\n\nAn elevator outage can break an essential connection inside a station even when the train still runs. StepFree Relay lets someone planning a trip compare the usual step-free route against the current availability of the elevators along it. New York City's MTA describes how even a brief elevator outage can affect a trip. [MTA report](https://www.mta.info/document/128921)\n\nThe included network is fictional. It tests the routing behavior with known results and does not use live transit data.\n\n## Run locally\n\nUse Node.js 20 or later.\nUse Python 3.\n\n```sh\nnpm ci\nnpm test\nnpm run build\npython -m http.server 8700 --bind 127.0.0.1 --directory dist\n```\n\nOpen `http://127.0.0.1:8700` in a current browser. The engine and routing both run inside the tab. The static server only delivers the files.\n\n## Try the demo\n\n1. Start with the Union transfer elevator out of service. Civic Clinic takes 25 minutes through Riverside. Open the route comparison to see the 18-minute route that normally uses Union.\n2. Mark Union as in service. The shorter route returns.\n3. Reset to the Union outage, then mark Civic's street elevator as out of service or unconfirmed. The clinic has no confirmed step-free route. The recovery panel shows that restoring or confirming Civic alone would reopen the route through Riverside. Switch to East Library to see a journey that does not depend on the Civic elevator.\n\n## How it uses Relate\n\nRelate runs in memory inside each browser tab. The fictional network is seeded from `src/network.js` by `src/graph.js` on load, so there is no persistent graph file or directory to supply. The demo shows the seeded graph through its computed routes.\n\nStops and station levels are Relate nodes. Each directed path segment stores the walking or travel time, instructions, whether it is step-free, and the elevator it requires, if applicable. Cypher enumerates candidate paths, removes those with stairs or unavailable elevators, and ranks the remainder by total travel time. The same query with every elevator available supplies the baseline. The app can then name the exact assets that invalidate the usual path.\n\nIf no route is confirmed, a separate query mode allows candidate step-free paths with unavailable elevators and ranks them by the fewest distinct elevators that need restoring or confirming. Estimated travel time breaks ties. The result is shown as a recovery plan.\n\nThe demo uses Relate's browser WebAssembly package, version 1.2.0. It does not require a model, credentials, external databases, or network calls after the static files load. The transit graph, app, and tests were built with coding assistance from OpenAI Codex. The synthetic data carries no live operational information.\n\n[Relate](https://github.com/relatedb/relate) is distributed under the Apache 2.0 license. The applicable license is included in `third-party/relate-LICENSE.txt` and copied into the demo build with the engine.\n",
+ "diff": "--- README.md (before)\n+++ README.md (after)\n@@ -8,4 +8,5 @@\n \n Use Node.js 20 or later.\n+Use Python 3.\n \n ```sh",
+ "summary": "Add Python 3 requirement before the local run commands.",
+ "proof": {
+  "passed": true,
+  "why": "",
+  "round": 1,
+  "walk": {
+   "outcome": "clear",
+   "why": "",
+   "events": [
+    {
+     "kind": "install",
+     "line": 9,
+     "text": "Node.js 20",
+     "code": 0,
+     "output": "",
+     "seconds": 15.7,
+     "by": "newcomer"
+    },
+    {
+     "kind": "install",
+     "line": 10,
+     "text": "Python 3",
+     "code": 0,
+     "output": "",
+     "seconds": 15.0,
+     "by": "newcomer"
+    },
+    {
+     "kind": "code",
+     "line": 0,
+     "text": "git clone https://github.com/Gacaca6/stepfree-relay.git",
+     "code": 0,
+     "output": "",
+     "seconds": 0.4,
+     "by": "newcomer"
+    },
+    {
+     "kind": "command",
+     "line": 13,
+     "text": "npm ci",
+     "by": "newcomer",
+     "code": 0,
+     "output": "added 1 package, and audited 2 packages in 433ms\n\nfound 0 vulnerabilities\nnpm notice\nnpm notice New major version of npm available! 10.8.2 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice",
+     "seconds": 0.6
+    },
+    {
+     "kind": "command",
+     "line": 14,
+     "text": "npm test",
+     "by": "newcomer",
+     "code": 0,
+     "output": "> stepfree-relay@0.1.0 test\n> node --test src/graph.test.js\n\nTAP version 13\n# Subtest: the 18-minute step-free baseline uses the Union and Civic elevators\nok 1 - the 18-minute step-free baseline uses the Union and Civic elevators\n  ---\n  duration_ms: 64.535668\n  ...\n# Subtest: a Union outage routes via Riverside and identifies the broken connection\nok 2 - a Union outage routes via Riverside and identifies the broken connection\n  ---\n  duration_ms: 3.79367\n  ...\n# Subtest: a Civic outage ends clinic routing without offering stairs or blocking the library\nok 3 - a Civic outage ends clinic routing without offering stairs or blocking the library\n  ---\n  duration_ms: 8.465103\n  ...\n# Subtest: the recovery plan minimizes affected elevators before comparing travel times\nok 4 - the recovery plan minimizes affected elevators before comparing travel times\n  ---\n  duration_ms: 5.493865\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 612.436915",
+     "seconds": 0.9
+    },
+    {
+     "kind": "command",
+     "line": 15,
+     "text": "npm run build",
+     "by": "newcomer",
+     "code": 0,
+     "output": "> stepfree-relay@0.1.0 build\n> node scripts/build.js\n\nBuilt StepFree Relay in dist.",
+     "seconds": 0.2
+    },
+    {
+     "kind": "command",
+     "line": 16,
+     "text": "python -m http.server 8700 --bind 127.0.0.1 --directory dist",
+     "by": "newcomer",
+     "code": null,
+     "output": "",
+     "seconds": 3.2,
+     "ports": [
+      8700
+     ]
+    },
+    {
+     "kind": "visit",
+     "line": 16,
+     "text": "http://127.0.0.1:8700",
+     "code": 200,
+     "output": "StepFree Relay",
+     "by": "newcomer"
+    }
+   ],
+   "gaps": [],
+   "seconds": 36.1,
+   "page": {
+    "address": "http://127.0.0.1:8700",
+    "status": 200,
+    "title": "StepFree Relay"
+   }
+  }
+ },
+ "plan": {
+  "promise": "The step-free route demo runs at http://127.0.0.1:8700",
+  "starts_with_code": true,
+  "needs": [
+   {
+    "tool": "node",
+    "version": "20",
+    "line": 9
+   }
+  ],
+  "steps": [
+   {
+    "use": "C1",
+    "kind": "run",
+    "text": "npm ci",
+    "line": 12,
+    "end": 12,
+    "why": "install project dependencies",
+    "file": null,
+    "address": null
+   },
+   {
+    "use": "C2",
+    "kind": "run",
+    "text": "npm test",
+    "line": 13,
+    "end": 13,
+    "why": "run the project tests",
+    "file": null,
+    "address": null
+   },
+   {
+    "use": "C3",
+    "kind": "run",
+    "text": "npm run build",
+    "line": 14,
+    "end": 14,
+    "why": "build the static demo files",
+    "file": null,
+    "address": null
+   },
+   {
+    "use": "C4",
+    "kind": "serve",
+    "text": "python -m http.server 8700 --bind 127.0.0.1 --directory dist",
+    "line": 15,
+    "end": 15,
+    "why": "serve the built demo locally",
+    "file": null,
+    "address": "http://127.0.0.1:8700"
+   }
+  ]
+ },
+ "clean_seconds": 6.2,
+ "walk": {
+  "outcome": "helped",
+  "why": "",
+  "events": [
+   {
+    "kind": "install",
+    "line": 9,
+    "text": "Node.js 20",
+    "code": 0,
+    "output": "",
+    "seconds": 17.1,
+    "by": "newcomer"
+   },
+   {
+    "kind": "code",
+    "line": 0,
+    "text": "git clone https://github.com/Gacaca6/stepfree-relay.git",
+    "code": 0,
+    "output": "",
+    "seconds": 0.6,
+    "by": "newcomer"
+   },
+   {
+    "kind": "command",
+    "line": 12,
+    "text": "npm ci",
+    "by": "newcomer",
+    "code": 0,
+    "output": "added 1 package, and audited 2 packages in 748ms\n\nfound 0 vulnerabilities\nnpm notice\nnpm notice New major version of npm available! 10.8.2 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice",
+    "seconds": 1.0
+   },
+   {
+    "kind": "command",
+    "line": 13,
+    "text": "npm test",
+    "by": "newcomer",
+    "code": 0,
+    "output": "> stepfree-relay@0.1.0 test\n> node --test src/graph.test.js\n\nTAP version 13\n# Subtest: the 18-minute step-free baseline uses the Union and Civic elevators\nok 1 - the 18-minute step-free baseline uses the Union and Civic elevators\n  ---\n  duration_ms: 51.984667\n  ...\n# Subtest: a Union outage routes via Riverside and identifies the broken connection\nok 2 - a Union outage routes via Riverside and identifies the broken connection\n  ---\n  duration_ms: 8.478599\n  ...\n# Subtest: a Civic outage ends clinic routing without offering stairs or blocking the library\nok 3 - a Civic outage ends clinic routing without offering stairs or blocking the library\n  ---\n  duration_ms: 10.623527\n  ...\n# Subtest: the recovery plan minimizes affected elevators before comparing travel times\nok 4 - the recovery plan minimizes affected elevators before comparing travel times\n  ---\n  duration_ms: 7.137862\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 635.653917",
+    "seconds": 0.8
+   },
+   {
+    "kind": "command",
+    "line": 14,
+    "text": "npm run build",
+    "by": "newcomer",
+    "code": 0,
+    "output": "> stepfree-relay@0.1.0 build\n> node scripts/build.js\n\nBuilt StepFree Relay in dist.",
+    "seconds": 0.2
+   },
+   {
+    "kind": "install",
+    "line": 15,
+    "text": "Python 3",
+    "code": 0,
+    "output": "",
+    "seconds": 11.6,
+    "by": "helper"
+   },
+   {
+    "kind": "command",
+    "line": 15,
+    "text": "python -m http.server 8700 --bind 127.0.0.1 --directory dist",
+    "by": "newcomer",
+    "code": null,
+    "output": "",
+    "seconds": 3.2,
+    "ports": [
+     8700
+    ]
+   },
+   {
+    "kind": "visit",
+    "line": 15,
+    "text": "http://127.0.0.1:8700",
+    "code": 200,
+    "output": "StepFree Relay",
+    "by": "newcomer"
+   }
+  ],
+  "gaps": [
+   {
+    "kind": "assumed_tool",
+    "line": 15,
+    "command": "python -m http.server 8700 --bind 127.0.0.1 --directory dist",
+    "output": "bash: line 6: python: command not found",
+    "why": "The README never says you need Python 3.",
+    "rescue": [],
+    "instead": false,
+    "solved": true
+   }
+  ],
+  "seconds": 34.8,
+  "page": {
+   "address": "http://127.0.0.1:8700",
+   "status": 200,
+   "title": "StepFree Relay"
+  }
+ },
+ "result": "fixed",
+ "seconds": 87.4,
+ "calls": 3,
+ "models": [
+  "nvidia/nemotron-3.5-super-vl:free"
+ ],
+ "pull_request": "https://github.com/Gacaca6/stepfree-relay/pull/1"
+}
