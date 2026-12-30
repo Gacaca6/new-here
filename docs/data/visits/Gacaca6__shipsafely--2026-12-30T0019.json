@@ -1,0 +1,124 @@
+{
+ "repo": "Gacaca6/shipsafely",
+ "commit": "4666f259b26129bcc52eeb02c790e7e3e633b9f8",
+ "when": "2026-12-30T00:19:33+00:00",
+ "before": "<div align=\"center\">\n\n# ShipSafely\n\n**Catch the breakages AI coding tools create before production.**\n\n[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)\n[![CI](https://github.com/Gacaca6/shipsafely/actions/workflows/ci-matrix.yml/badge.svg)](https://github.com/Gacaca6/shipsafely/actions/workflows/ci-matrix.yml)\n[![Node 20+](https://img.shields.io/badge/node-20%2B-brightgreen)](https://nodejs.org)\n[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)\n\nAn open-source risk gate for teams shipping AI-assisted code.\nOne command. One PR status check. No platform team required.\n\n[Quick Start](#quick-start) | [How It Works](#how-it-works) | [GitHub Action](#github-action) | [Configuration](#configuration) | [Contributing](#contributing)\n\n</div>\n\n---\n\n## The Problem\n\nAI coding tools (Cursor, Claude Code, Copilot) accelerate output but amplify risk:\n\n- **Hidden regressions** from broad, under-reviewed changes\n- **Critical path edits** (auth, billing, infra) without safeguards\n- **Leaked secrets** in AI-generated code\n- **Hallucinated dependencies** that don't exist or are malicious\n- **Missing tests** on risky changes\n\nFor founder teams without dedicated platform or security engineers, these failures are expensive: rollbacks, incidents, lost trust.\n\n## The Solution\n\nShipSafely analyzes your git diff, scores change risk (0-100), and returns a clear verdict:\n\n| Verdict | Meaning | Action |\n|---------|---------|--------|\n| `safe` | Low risk | Merge freely |\n| `review` | Medium risk | Human review required |\n| `block` | High risk | Fix before merge |\n\nEvery verdict comes with **plain-English fix steps** a founder can act on immediately.\n\n## Quick Start\n\n```bash\n# Install\ngit clone https://github.com/Gacaca6/shipsafely.git\ncd shipsafely\nnpm install && npm run build\n\n# Analyze your current changes\nnode packages/cli/dist/index.js analyze --format table\n```\n\nThat's it. Under 5 minutes to your first risk report.\n\n## How It Works\n\nShipSafely runs 5 deterministic checks on every diff:\n\n| Rule | What It Catches | Risk Signal |\n|------|----------------|-------------|\n| **Blast Radius** | Oversized changes (12+ files, 500+ lines) | Change too broad to review safely |\n| **Critical Path** | Edits to auth, billing, DB, infra, permissions | High-impact modules need extra scrutiny |\n| **Secret Leak** | AWS keys, GitHub tokens, API secrets in added lines | Credential exposure before it hits git history |\n| **Dependency Risk** | New packages + suspicious names + known vulnerabilities | Supply chain and hallucinated package protection |\n| **Test Guard** | Risky changes with no test updates | Regression risk without safety net |\n\nEach rule produces a severity (`low` / `medium` / `high` / `critical`) and points. Points sum to a risk score (0-100) mapped against your policy thresholds.\n\n### Output Formats\n\n- **Table** - Terminal-friendly summary\n- **Markdown** - PR comment-ready\n- **JSON** - Machine-readable report ([versioned schema](schemas/report.schema.v1.json))\n- **SARIF** - IDE and security tool integration\n\n### Bonus Capabilities\n\n- **OSV vulnerability enrichment** with local cache and timeout-safe behavior\n- **CycloneDX SBOM generation** for changed dependencies\n- **Baseline system** for progressive adoption on noisy repos\n- **Suppressions with expiry dates** for temporary exceptions\n- **Plugin API** for custom team-specific rules\n- **Policy packs**: `startup-fast`, `security-strict`, `compliance-ready`\n\n## GitHub Action\n\nAdd to `.github/workflows/shipsafely.yml`:\n\n```yaml\nname: ShipSafely Risk Gate\non: [pull_request]\n\njobs:\n  risk-check:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          fetch-depth: 0\n\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 20\n\n      - run: npm ci && npm run build\n\n      - name: Run ShipSafely\n        uses: ./packages/github-action\n        with:\n          config: .shipsafely.yml\n          format: markdown\n          fail-on: block\n          annotate-pr: true\n```\n\nThe action posts a summary to the PR checks tab, adds inline annotations on risky lines, and blocks the merge if the verdict is `block`.\n\nSee [`examples/github-workflow.yml`](examples/github-workflow.yml) for a full workflow with SBOM generation and policy packs.\n\n## Configuration\n\nCreate `.shipsafely.yml` in your repo root:\n\n```yaml\npolicy:\n  reviewThreshold: 35\n  blockThreshold: 65\n\nmodes:\n  requireTestsOnRiskyChanges: true\n  blockOnSecrets: true\n\ncriticalPaths:\n  - auth\n  - billing\n  - payment\n  - migrations\n  - database\n  - infra\n  - permissions\n\nallowlistDeps:\n  - react\n  - typescript\n\nrules:\n  critical-path:\n    weightMultiplier: 1.2\n\nsuppressions:\n  - ruleId: test-guard\n    pathPattern: \"^legacy/\"\n    expiresOn: \"2026-12-31\"\n    reason: \"Legacy migration in progress\"\n\nintegrations:\n  osv:\n    enabled: true\n    timeoutMs: 3500\n    cacheTtlHours: 24\n    blockCvssThreshold: 7.0\n```\n\nSee [`examples/.shipsafely.yml`](examples/.shipsafely.yml) for the full reference config.\n\n### Policy Packs\n\nPre-built policy presets for common scenarios:\n\n| Pack | Review Threshold | Block Threshold | Best For |\n|------|-----------------|-----------------|----------|\n| `startup-fast` | 50 | 80 | Move fast, catch only critical issues |\n| `security-strict` | 20 | 50 | Security-conscious teams |\n| `compliance-ready` | 15 | 40 | Regulated environments |\n\n```bash\nshipsafely analyze --policy-pack security-strict\n```\n\n## CLI Reference\n\n```bash\nshipsafely analyze [options]\n\nOptions:\n  --config <path>         Path to .shipsafely.yml (default: auto-detect)\n  --format <type>         table | json | markdown | sarif\n  --report-path <path>    Write output to file\n  --root <path>           Project root (default: cwd)\n  --fail-on <level>       review | block (default: block)\n  --write-baseline        Persist current issues as accepted baseline\n  --sbom-path <path>      Write CycloneDX JSON SBOM\n  --policy-pack <name>    startup-fast | security-strict | compliance-ready\n```\n\nExit codes: `0` = safe, `2` = verdict breaches `--fail-on` threshold.\n\n## Language Support\n\nShipSafely works with any codebase. Dependency parsing is currently supported for:\n\n| Ecosystem | Files Parsed |\n|-----------|-------------|\n| **Node.js** | `package.json`, `package-lock.json` |\n| **Python** | `requirements.txt`, `pyproject.toml`, `poetry.lock` |\n| **Go** | `go.mod`, `go.sum` |\n| **Rust** | `Cargo.toml`, `Cargo.lock` |\n\nAll other rules (blast radius, critical path, secrets, test guard) work regardless of language.\n\n## Architecture\n\n```\npackages/\n  core/     Analyzer engine, rules, scoring, config, formatters\n  cli/      CLI entry point (thin wrapper around core)\n  github-action/   GitHub Action wrapper with PR annotations\n\nexamples/     Sample configs, workflows, and plugins\nschemas/      Versioned JSON report schema\ndocs/         Architecture, plugin signing, benchmarks\n```\n\nSee [ARCHITECTURE.md](ARCHITECTURE.md) for the full analysis pipeline and design decisions.\n\n## Plugin System\n\nExtend ShipSafely with custom rules:\n\n```javascript\n// my-rule.mjs\nexport const rule = {\n  id: 'max-critical-files',\n  async run(context) {\n    const max = context.runtime?.pluginOptions?.maxCriticalFiles ?? 3;\n    const critical = context.diffs.filter(d =>\n      context.policy.criticalPaths.some(p => d.filePath.includes(p))\n    );\n    if (critical.length > max) {\n      return {\n        issues: [{ severity: 'high', title: `Too many critical files (${critical.length})` }]\n      };\n    }\n    return { issues: [] };\n  }\n};\nexport default rule;\n```\n\nRegister in `.shipsafely.yml`:\n\n```yaml\nplugins:\n  - path: my-rule.mjs\n    options:\n      maxCriticalFiles: 5\n```\n\nPlugins support SHA-256 hash verification and signed manifests for supply chain safety. See [docs/PLUGIN_SIGNING.md](docs/PLUGIN_SIGNING.md).\n\n## Project Status\n\n**Current release: v0.2.0** (publish-ready)\n\nSee [ROADMAP.md](ROADMAP.md) for what's next and [CHANGELOG.md](CHANGELOG.md) for what shipped.\n\n## Contributing\n\nWe welcome contributions. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and guidelines.\n\n```bash\nnpm install\nnpm run build\nnpm test        # 27 tests, all passing\n```\n\n## Community\n\n- [Report a Bug](.github/ISSUE_TEMPLATE/bug_report.yml)\n- [Request a Feature](.github/ISSUE_TEMPLATE/feature_request.yml)\n- [Security Policy](SECURITY.md)\n- [Code of Conduct](CODE_OF_CONDUCT.md)\n\n## License\n\n[Apache-2.0](LICENSE)\n",
+ "after": null,
+ "diff": "",
+ "summary": "",
+ "proof": null,
+ "plan": {
+  "promise": "A terminal risk report table appears after analyzing current changes.",
+  "starts_with_code": true,
+  "needs": [
+   {
+    "tool": "node",
+    "version": "20",
+    "line": 9
+   }
+  ],
+  "steps": [
+   {
+    "use": "C1",
+    "kind": "run",
+    "text": "git clone https://github.com/Gacaca6/shipsafely.git",
+    "line": 49,
+    "end": 49,
+    "why": "Clone the repository",
+    "file": null,
+    "address": null
+   },
+   {
+    "use": "C2",
+    "kind": "run",
+    "text": "cd shipsafely",
+    "line": 50,
+    "end": 50,
+    "why": "Enter the project directory",
+    "file": null,
+    "address": null
+   },
+   {
+    "use": "C3",
+    "kind": "run",
+    "text": "npm install && npm run build",
+    "line": 51,
+    "end": 51,
+    "why": "Install dependencies and build",
+    "file": null,
+    "address": null
+   },
+   {
+    "use": "C4",
+    "kind": "run",
+    "text": "node packages/cli/dist/index.js analyze --format table",
+    "line": 54,
+    "end": 54,
+    "why": "Analyze current changes and show a table report",
+    "file": null,
+    "address": null
+   }
+  ]
+ },
+ "clean_seconds": 5.2,
+ "walk": {
+  "outcome": "clear",
+  "why": "",
+  "events": [
+   {
+    "kind": "install",
+    "line": 9,
+    "text": "Node.js 20",
+    "code": 0,
+    "output": "",
+    "seconds": 15.1,
+    "by": "newcomer"
+   },
+   {
+    "kind": "command",
+    "line": 49,
+    "text": "git clone https://github.com/Gacaca6/shipsafely.git",
+    "by": "newcomer",
+    "code": 0,
+    "output": "Cloning into 'shipsafely'...",
+    "seconds": 0.6
+   },
+   {
+    "kind": "command",
+    "line": 50,
+    "text": "cd shipsafely",
+    "by": "newcomer",
+    "code": 0,
+    "output": "",
+    "seconds": 0.0
+   },
+   {
+    "kind": "command",
+    "line": 51,
+    "text": "npm install && npm run build",
+    "by": "newcomer",
+    "code": 0,
+    "output": "added 68 packages, and audited 72 packages in 3s\n\n16 packages are looking for funding\n  run `npm fund` for details\n\n13 vulnerabilities (1 low, 2 moderate, 7 high, 3 critical)\n\nTo address issues that do not require attention, run:\n  npm audit fix\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New major version of npm available! 10.8.2 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n\n> shipsafely-monorepo@0.2.0 build\n> tsc -b",
+    "seconds": 5.7
+   },
+   {
+    "kind": "command",
+    "line": 54,
+    "text": "node packages/cli/dist/index.js analyze --format table",
+    "by": "newcomer",
+    "code": 0,
+    "output": "ShipSafely score: 0/100 | verdict: SAFE\nFiles changed: 0, Lines changed: 0, Issues: 0, Suppressed: 0\n\nSEVERITY  RULE              POINTS  TITLE\n--------  ----------------  ------  --------------------------------",
+    "seconds": 0.2
+   }
+  ],
+  "gaps": [],
+  "seconds": 21.7,
+  "page": null
+ },
+ "result": "clear",
+ "seconds": 28.9,
+ "calls": 1,
+ "models": [
+  "nvidia/nemotron-3.5-super-vl:free"
+ ]
+}
