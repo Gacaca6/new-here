@@ -1,0 +1,110 @@
+{
+ "repo": "Gacaca6/Audibook",
+ "commit": "390b8debc917bc9633f2f523b97a31f1d47bbd61",
+ "when": "2026-12-30T00:18:56+00:00",
+ "before": "# 🎧 Audibook\n\n**Free audiobooks, offline — plus turn any book of your own into one. 100% free, forever.**\n\nAudibook converts your EPUB, PDF, and TXT files into audiobooks with comprehension quizzes, XP, streaks, and trophies. Everything runs **inside your browser** — your books never leave your device, there are no servers, no accounts, and no API keys. Inspired by [audiblez](https://github.com/santinic/audiblez).\n\n## How it's free\n\n| Feature | How it works |\n|---|---|\n| 📚 Book parsing | EPUB (real chapters from the book's own table of contents), PDF, and TXT are parsed on-device |\n| 🗣️ Narration | Your device's own speech engine — instant, offline, no download. Pick any voice installed on your phone or computer |\n| 🧠 Quizzes | Generated on-device from the chapter text (cloze comprehension questions) |\n| 💾 Storage | Books live in your browser's IndexedDB — fully offline |\n| 🌐 Hosting | Static files only — deploys free on Vercel, GitHub Pages, or any static host |\n\n## Why the device voice?\n\nAudibook originally ran [Kokoro-82M](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) (the [audiblez](https://github.com/santinic/audiblez) voice) in-browser via ONNX. **It reliably crashes iOS Safari**: the model downloads, then the tab dies and reloads. This is a known upstream issue, not a tuning problem — see [transformers.js#1241](https://github.com/huggingface/transformers.js/issues/1241), [#1242](https://github.com/huggingface/transformers.js/issues/1242), and [this Kokoro-specific report](https://github.com/open-webui/open-webui/discussions/10025). Safari also caps memory at roughly 1GB per origin.\n\nThe device's own speech engine has none of those problems: zero download, instant playback, works offline, and every phone already has good voices installed. A prototype that works beats a demo that crashes.\n\n## Getting Started\n\n**Prerequisites:** Node.js 20+\n\n```\nnpm install\nnpm run dev\n```\n\nOpen http://localhost:5173.\n\n## Install on iPhone\n\n1. Deploy anywhere with HTTPS (GitHub Pages works — see below).\n2. Open the URL in **Safari** on your iPhone.\n3. Tap **Share → Add to Home Screen**.\n4. Launch AubiBook from your home screen — it runs fullscreen like a native app, offline included.\n\n## Production Build\n\n```\nnpm run build\n```\n\nOutputs a fully static site to `dist/` — host it on GitHub Pages, Netlify, Cloudflare Pages, or any static server. The included GitHub Actions workflow (`.github/workflows/deploy.yml`) auto-deploys to GitHub Pages on every push to `main`.\n\n## Tech Stack\n\nReact 19 · Vite · Tailwind CSS 4 · foliate-js · pdf.js · JSZip · IndexedDB · Service Worker\n\n## Credits\n\n- [foliate-js](https://github.com/johnfactotum/foliate-js) (MIT) renders EPUB, MOBI, AZW3, FB2, CBZ and PDF. It is vendored unmodified in `public/foliate/` (see `VENDORED.txt` there) together with the copy of pdf.js it ships.\n- [Literata](https://github.com/googlefonts/literata) and [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) fonts, SIL Open Font Licence (`public/fonts/`).\n- Audi's voice: [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0 (Apache-2.0), downloaded on request from [onnx-community/Kokoro-82M-v1.0-ONNX](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) and run on the device's GPU with [onnxruntime-web](https://github.com/microsoft/onnxruntime) 1.31.1 (MIT, `public/kokoro/ort/`). Text is turned into phonemes by [piper-phonemize](https://github.com/rhasspy/piper-phonemize) (MIT) with [espeak-ng](https://github.com/espeak-ng/espeak-ng) data (GPL-3.0), from the [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) v2.0.3 web build (`public/kokoro/piper/`, see its notice).\n- Word definitions from the [Free Dictionary API](https://dictionaryapi.dev/) and Wikipedia, cached on the device.\n",
+ "after": null,
+ "diff": "",
+ "summary": "",
+ "proof": null,
+ "plan": {
+  "promise": "The app runs at http://localhost:5173.",
+  "starts_with_code": true,
+  "needs": [
+   {
+    "tool": "node",
+    "version": "20",
+    "line": 25
+   }
+  ],
+  "steps": [
+   {
+    "use": "C1",
+    "kind": "run",
+    "text": "npm install",
+    "line": 28,
+    "end": 28,
+    "why": "Install project dependencies.",
+    "file": null,
+    "address": null
+   },
+   {
+    "use": "C2",
+    "kind": "serve",
+    "text": "npm run dev",
+    "line": 29,
+    "end": 29,
+    "why": "Start the development server.",
+    "file": null,
+    "address": "http://localhost:5173"
+   }
+  ]
+ },
+ "clean_seconds": 5.6,
+ "walk": {
+  "outcome": "clear",
+  "why": "",
+  "events": [
+   {
+    "kind": "install",
+    "line": 25,
+    "text": "Node.js 20",
+    "code": 0,
+    "output": "",
+    "seconds": 17.3,
+    "by": "newcomer"
+   },
+   {
+    "kind": "code",
+    "line": 0,
+    "text": "git clone https://github.com/Gacaca6/Audibook.git",
+    "code": 0,
+    "output": "",
+    "seconds": 1.6,
+    "by": "newcomer"
+   },
+   {
+    "kind": "command",
+    "line": 28,
+    "text": "npm install",
+    "by": "newcomer",
+    "code": 0,
+    "output": "npm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: '@puppeteer/browsers@3.0.6',\nnpm warn EBADENGINE   required: { node: '>=22.12.0' },\nnpm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'puppeteer-core@25.4.0',\nnpm warn EBADENGINE   required: { node: '>=22.12.0' },\nnpm warn EBADENGINE   current: { node: 'v20.20.2', npm: '10.8.2' }\nnpm warn EBADENGINE }\n\nadded 133 packages, and audited 134 packages in 6s\n\n24 packages are looking for funding\n  run `npm fund` for details\n\n11 vulnerabilities (3 moderate, 7 high, 1 critical)\n\nTo address all issues, run:\n  npm audit fix\n\nRun `npm audit` for details.\nnpm notice\nnpm notice New major version of npm available! 10.8.2 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice",
+    "seconds": 5.9
+   },
+   {
+    "kind": "command",
+    "line": 29,
+    "text": "npm run dev",
+    "by": "newcomer",
+    "code": null,
+    "output": "> audibook@3.0.0 dev\n> vite\n\n\n  VITE v6.4.3  ready in 430 ms\n\n  ➜  Local:   http://localhost:5173/\n  ➜  Network: use --host to expose",
+    "seconds": 3.2,
+    "ports": [
+     5173
+    ]
+   },
+   {
+    "kind": "visit",
+    "line": 29,
+    "text": "http://localhost:5173",
+    "code": 200,
+    "output": "Audibook: Offline Audiobooks",
+    "by": "newcomer"
+   }
+  ],
+  "gaps": [],
+  "seconds": 28.3,
+  "page": {
+   "address": "http://localhost:5173",
+   "status": 200,
+   "title": "Audibook: Offline Audiobooks"
+  }
+ },
+ "result": "clear",
+ "seconds": 35.6,
+ "calls": 1,
+ "models": [
+  "nvidia/nemotron-3.5-super-vl:free"
+ ]
+}
