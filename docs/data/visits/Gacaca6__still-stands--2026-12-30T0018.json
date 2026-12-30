@@ -1,0 +1,121 @@
+{
+ "repo": "Gacaca6/still-stands",
+ "commit": "9b2bb0c90c540c25c495689867c0b01902e4c895",
+ "when": "2026-12-30T00:18:26+00:00",
+ "before": "# Still Stands\n\n**When a medical study is withdrawn, Still Stands finds every AI answer that used it, works the answer out again, and shows what changed and why.**\n\n[Try it now](https://gacaca6.github.io/still-stands/) (nothing to install) · [Watch the demo](https://youtu.be/ED7fuf8OtzI) (under 3 minutes) · [Run it yourself in Codespaces](https://codespaces.new/Gacaca6/still-stands) · Challenge 7, Show Your Work\n\n![The answer about twin pregnancies, before and after the withdrawal](docs/changed.png)\n\n## The problem\n\nMedical studies get withdrawn, sometimes years after they are published. Answers built on them don't get the news. A [BMJ study from 2025](https://doi.org/10.1136/bmj-2024-082068) found 847 published reviews that had used withdrawn trials in their calculations. An AI agent that remembers its answers has the same problem: its memory stays confident after the evidence is gone.\n\n## A real case\n\nA 2017 review of six trials found that vaginal progesterone prevents early birth in twin pregnancies with a short cervix. One trial, El-Refaie, carried 70% of the weight. It was [withdrawn on 27 July 2021](https://doi.org/10.1007/s00404-021-06152-1). A second trial was withdrawn in 2024.\n\n| | Risk ratio (95% interval) | What it says |\n|---|---|---|\n| First answer, 6 trials | 0.69 (0.51 to 0.93) | 31% fewer early births |\n| After July 2021, 5 trials | 0.77 (0.48 to 1.24) | No clear difference |\n| After July 2024, 4 trials | 0.80 (0.49 to 1.30) | No clear difference |\n\nThe first row matches the figure printed in the review. The last matches what the BMJ researchers worked out independently. The second case, ivermectin for COVID-19, moves from 0.49 to 0.62 after its withdrawal and also matches the published figures. That table was published after the withdrawal, so for that case we replay the order of events.\n\n## Five agents, one memory\n\nThe agents never talk to each other. They only share a Meko datapack.\n\n| Agent | What it does |\n|---|---|\n| Reader | A small AI (qwen2.5:1.5b) reads each trial's numbers. Code checks every number against the source row and refuses a misreading. |\n| Analyst | Looks up the findings, checks that none is missing, and combines them into an answer. |\n| Watcher | Checks every paper against its official Crossref and Retraction Watch record. |\n| Corrector | Traces a withdrawn paper to every answer that used it, and works each one out again. |\n| Checker | Checks the papers behind an answer that someone pastes in, by link or by title. It also reports papers it can't find and links that lead to a different paper. |\n\nThe AI never does the arithmetic and never writes a conclusion. In the run you see on the page it misread one trial of 18 (Fonseca, 9/13 instead of 3/11). The check caught it, the second reading was right, and the audit trail shows both.\n\n## How it uses Meko\n\n| Meko feature | What we use it for |\n|---|---|\n| Memory with metadata | Findings, answers, corrections and withdrawals, each linked to the ones it depends on |\n| Collective memory (promoted) | House rules and lessons. When the Watcher finds a withdrawal, it teaches every agent not to use that paper. The Checker looks there first. |\n| Conversations and decision traces | Every decision, with its reason and steps. The page's audit trail is read straight from them. |\n| Call log | Proof. An answer says which findings it used, and the log shows which ones it really looked up. If the two disagree, we warn a person. |\n| Artifacts | The audit report, saved after each step |\n| Datapacks | A private workspace for each visitor |\n\nTwo things we learned while building:\n\n- **Memory search can leave things out.** In our test it returned 0 of 70 matching memories when the wording was too different. That suits answering a question, but a missed memory here is a missed correction. So the Corrector reads the complete list and checks the count.\n- **A correction can be interrupted.** The reason is saved before the new answer, so a rerun finishes the job without repeating it. A test cuts the power halfway to prove it.\n\n## Run it\n\nYou need Linux, a Mac with Apple Silicon, or Windows with WSL, and [Node 24](https://nodejs.org) or newer.\n\n```bash\ngit clone https://github.com/Gacaca6/still-stands\ncd still-stands\nnpm start\n```\n\nThe first start downloads Meko (about 150 MB) and checks it against its published checksum. Then open http://localhost:8080. No account, key or AI model is needed: the Reader's checked readings are saved in the project.\n\n| Command | What it does |\n|---|---|\n| `bash start.sh test` | Runs every test against a real Meko |\n| `bash start.sh read --pack mine` | Reads both papers again with the AI. Needs [Ollama](https://ollama.com) and `ollama pull qwen2.5:1.5b` |\n| `bash start.sh next --pack mine`, then `correct` | Moves to the next withdrawal and corrects the answers |\n| `bash start.sh report --pack mine` | Saves the audit report as `report.html` |\n\n## What it can't do yet\n\n- It recalculates the two cases in this project. For an answer you paste in, it checks the papers but doesn't redo the calculation.\n- Figure 3 of the twins review is a picture, so we typed its rows out. The AI reads the typed rows.\n- A paper named without a link is matched by its title and author. A title that was reworded or translated is reported as not found, so check it by hand. In our last check, 47 of 48 papers drawn at random (half of them withdrawn) were found by title, and none was matched to the wrong paper (`node tools/title-check.ts`).\n- \"Not withdrawn\" doesn't mean a study is right.\n- The hosted page replays a recorded run. Its paste box is live. To see the agents work live, run the project.\n- **This is not medical advice.**\n\n## What existed before\n\nThe code that combines trials (`app/src/stats`) comes from an earlier project of mine. Everything else, including the agents, the use of Meko, the page and the tests, was made for this hackathon. It was built with the help of Claude, an AI assistant.\n\n## Sources\n\n- Twins: Romero and others, 2017, [10.1002/uog.17397](https://doi.org/10.1002/uog.17397)\n- Ivermectin: Hill and others, 2022, [10.1093/ofid/ofab645](https://doi.org/10.1093/ofid/ofab645)\n- Withdrawals: [Crossref](https://www.crossref.org) with Retraction Watch data. Paper identifiers: [Europe PMC](https://europepmc.org).\n- Fonts: Newsreader and IBM Plex Sans, under the [SIL Open Font License](app/web/FONTS.txt)\n\nCode: [MIT licence](LICENSE).\n",
+ "after": null,
+ "diff": "",
+ "summary": "",
+ "proof": null,
+ "plan": {
+  "promise": "The project runs and opens at http://localhost:8080",
+  "starts_with_code": true,
+  "needs": [
+   {
+    "tool": "node",
+    "version": "24",
+    "line": 57
+   }
+  ],
+  "steps": [
+   {
+    "use": "C1",
+    "kind": "run",
+    "text": "git clone https://github.com/Gacaca6/still-stands",
+    "line": 60,
+    "end": 60,
+    "why": "Clone the project repository",
+    "file": null,
+    "address": null
+   },
+   {
+    "use": "C2",
+    "kind": "run",
+    "text": "cd still-stands",
+    "line": 61,
+    "end": 61,
+    "why": "Enter the project directory",
+    "file": null,
+    "address": null
+   },
+   {
+    "use": "C3",
+    "kind": "serve",
+    "text": "npm start",
+    "line": 62,
+    "end": 62,
+    "why": "Start the project and open it at localhost:8080",
+    "file": null,
+    "address": "http://localhost:8080"
+   }
+  ]
+ },
+ "clean_seconds": 3.3,
+ "walk": {
+  "outcome": "clear",
+  "why": "",
+  "events": [
+   {
+    "kind": "install",
+    "line": 57,
+    "text": "Node.js 24",
+    "code": 0,
+    "output": "",
+    "seconds": 16.7,
+    "by": "newcomer"
+   },
+   {
+    "kind": "command",
+    "line": 60,
+    "text": "git clone https://github.com/Gacaca6/still-stands",
+    "by": "newcomer",
+    "code": 0,
+    "output": "Cloning into 'still-stands'...",
+    "seconds": 0.4
+   },
+   {
+    "kind": "command",
+    "line": 61,
+    "text": "cd still-stands",
+    "by": "newcomer",
+    "code": 0,
+    "output": "",
+    "seconds": 0.0
+   },
+   {
+    "kind": "command",
+    "line": 62,
+    "text": "npm start",
+    "by": "newcomer",
+    "code": null,
+    "output": "> still-stands@1.0.0 start\n> bash start.sh\n\nGetting Meko 1.20261215.0 (about 150 MB, once)...\nmeko-1.20261215.0-linux-x64.tar.gz: OK\nWaiting for Meko...\nStill Stands is ready: http://localhost:8080",
+    "seconds": 6.5,
+    "ports": [
+     7777,
+     8080
+    ]
+   },
+   {
+    "kind": "visit",
+    "line": 62,
+    "text": "http://localhost:8080",
+    "code": 200,
+    "output": "Still Stands: find AI answers built on withdrawn studies",
+    "by": "newcomer"
+   }
+  ],
+  "gaps": [],
+  "seconds": 23.8,
+  "page": {
+   "address": "http://localhost:8080",
+   "status": 200,
+   "title": "Still Stands: find AI answers built on withdrawn studies"
+  }
+ },
+ "result": "clear",
+ "seconds": 29.0,
+ "calls": 1,
+ "models": [
+  "nvidia/nemotron-3.5-super-vl:free"
+ ]
+}
