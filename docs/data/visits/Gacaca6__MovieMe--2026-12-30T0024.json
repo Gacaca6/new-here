@@ -1,0 +1,110 @@
+{
+ "repo": "Gacaca6/MovieMe",
+ "commit": "c42ee1a1b323de2eb308f06c2fac5bf87fe87874",
+ "when": "2026-12-30T00:24:09+00:00",
+ "before": "# MovieMe\n\nA streaming PWA for public-domain and openly licensed film. **No backend, no\nproxy, no serverless functions** — static files only, everything runs in the\nbrowser.\n\nCatalogue: ~165,000 items from the Internet Archive, plus the Blender Foundation\nopen movies. Playback, seeking, resume position, favourites, and offline browsing\nall verified working — see [docs/04-findings.md](docs/04-findings.md).\n\n---\n\n## Quick start\n\n```bash\nnpm install\n```\n\n```bash\nnpm run dev\n```\n\nBuild and preview the production bundle:\n\n```bash\nnpm run build && npm run preview\n```\n\nThe app needs no configuration and no API key. TMDB enrichment is optional:\n\n```bash\ncp .env.example .env\n```\n\nCover art works with **no key**: real theatrical posters are pulled from\nWikipedia/Wikimedia (keyless, CORS-enabled) for the recognizable films, falling\nback to the Internet Archive thumbnail otherwise. Adding a free\n[TMDB v3 key](https://www.themoviedb.org/settings/api) to `VITE_TMDB_API_KEY`\nupgrades that layer where available — higher-res posters, landscape backdrops,\nratings, and synopses. TMDB is tried first when present; Wikipedia is the\nfallback; the archive thumbnail is the floor.\n\n---\n\n## Deployment\n\nAny static host. `base: './'` in the Vite config means relative asset paths, so\nsubdirectory hosting works with no changes.\n\n**GitHub Pages**\n```bash\nnpm run build && npx gh-pages -d dist\n```\n\n**Netlify**\n```bash\nnpx netlify deploy --prod --dir=dist\n```\n\n**Cloudflare Pages**\n```bash\nnpx wrangler pages deploy dist\n```\n\n**Vercel** — import the repo and accept the defaults; [`vercel.json`](vercel.json)\ndeclares the framework, build command, output directory, and cache headers, so\nthere is nothing to configure in the dashboard.\n\n```bash\nnpx vercel deploy --prod\n```\n\nNo redirect rules, rewrite config, or function directory required. MovieMe uses\n`HashRouter` precisely so that deep links resolve from a single `index.html`\nwithout server-side rewrites — a genuinely static deployment has no way to\nconfigure those.\n\nCache headers set in `vercel.json` (the file itself carries no comments —\nVercel's schema sets `additionalProperties: false` on header rules, so a\n`comment` key is rejected at deploy time):\n\nEach source is a **path-to-regexp** pattern, not a raw regex — Vercel rejects\nnested groups inside alternations, so the three service-worker files are matched\nby three separate rules (`/sw.js`, `/registerSW.js`, `/workbox-:hash.js`) rather\nthan one alternation.\n\n| Path | `Cache-Control` | Why |\n|---|---|---|\n| `sw.js`, `registerSW.js`, `workbox-:hash.js` | `max-age=0, must-revalidate` | **The one that genuinely matters.** Without it an installed PWA boots a stale build indefinitely, because the browser serves the cached service worker that is itself responsible for fetching the update. |\n| `manifest.webmanifest` | `max-age=0, must-revalidate` | Icon and name changes need to propagate to installed apps. |\n| `index.html` | `max-age=0, must-revalidate` | Entry point must pick up a new deploy; it is ~2 kB. |\n| `assets/*` | `max-age=31536000, immutable` | Content-hashed by Vite, so immutable by construction. |\n| `icons/*` | `max-age=604800` | Stable but not hashed — a week is a reasonable compromise. |\n\nServe over HTTPS. Service workers and the install prompt require a secure\ncontext (`localhost` is exempt for development).\n\n### iPhone / iOS\n\nOpen the deployed URL in **Safari** (not Chrome — only Safari can install to the\nhome screen on iOS), then Share → *Add to Home Screen*.\n\nWhat is handled for iOS specifically:\n\n- **Opaque home-screen icons.** iOS composites PNG transparency to black and\n  applies its own squircle mask. A pre-rounded icon with alpha corners renders as\n  a rounded icon inside a black square, so the `apple-touch-icon` set (180/167/\n  152/120) is generated as full opaque squares with no alpha channel.\n- `apple-mobile-web-app-title` sets the name under the icon to *MovieMe*.\n- `viewport-fit=cover` plus `env(safe-area-inset-bottom)` on the tab bar keeps\n  controls clear of the home indicator.\n- `playsInline` on the video element, so playback stays in the page instead of\n  forcing the native fullscreen player.\n- **H.264-only source selection.** iOS Safari cannot decode MPEG-4 Part 2, WebM,\n  or Ogg Theora. Every curated film was verified against a working H.264\n  derivative, and the ranker puts H.264 first for Archive titles that have one.\n\nCaveat worth knowing before testing: a minority of Archive items have *no* H.264\nderivative at all. Those play on desktop and fail on iPhone, and that is a\nproperty of the source, not the app. The player surfaces the error with a source\nswitcher rather than failing silently.\n\n---\n\n## Architecture\n\n```\nsrc/\n├── types/index.ts              Domain types. All providers normalise to Title.\n├── lib/\n│   ├── db.ts                   IndexedDB: progress, favourites, history, searches\n│   ├── motion.ts               Shared animation vocabulary (springs, variants)\n│   ├── format.ts               Duration, clock, bytes, truncation\n│   └── cn.ts                   Class joiner\n├── services/\n│   ├── catalog.ts              Facade the UI talks to. Shelves + provider routing.\n│   ├── tmdb.ts                 Optional metadata enrichment\n│   └── sources/\n│       ├── archive.ts          Internet Archive adapter\n│       └── openmovies.ts       Blender open movies (curated)\n├── hooks/\n│   ├── useCatalog.ts           useShelf, usePagedCatalog (abort-aware)\n│   ├── useLibrary.ts           Favourites, history, progress, search history\n│   └── useUi.ts                Theme, install prompt, online, debounce, infinite scroll\n├── components/\n│   ├── ui/Primitives.tsx       Button, Icon, Skeleton, Pill, EmptyState, Spinner\n│   ├── layout/Shell.tsx        Header, mobile tab bar, install banner\n│   ├── Hero.tsx                Ken Burns + parallax + per-character title reveal\n│   ├── Carousel.tsx            Scroll-snap shelf with animated edge affordances\n│   ├── MovieCard.tsx           Pointer-tracked 3D tilt, blur-up poster\n│   └── Player.tsx              Custom controls, scrubber, keyboard, Media Session\n├── pages/                      Home, Search, Browse, Details, Watch, Library\n├── App.tsx                     Routing + AnimatePresence + MotionConfig\n└── main.tsx\n```\n\n### Adding a source\n\nProviders are an implementation detail behind `services/catalog.ts`. To add one:\n\n1. Write an adapter in `services/sources/` emitting `Title` and `TitleDetail`.\n2. Add a case to `fetchDetail()` and `fetchCatalog()`.\n3. Optionally add a `Shelf` entry.\n\nNo page or component changes. Set `cors` on each `PlayableSource` honestly —\nthe player uses it to decide whether `crossOrigin` and `<track>` are safe, and\ngetting it wrong turns a working video into a `Format error`.\n\n---\n\n## Design notes\n\n**Animation.** One motion vocabulary in `lib/motion.ts` so the whole app has a\nsingle physical character: `snap` springs for UI affordances, `swoop` for layout\nand page transitions. Card tilt is driven by Framer motion values, not React\nstate — a 24-card shelf does not re-render on mousemove. Everything degrades\nthrough one `MotionConfig reducedMotion=\"user\"`.\n\n**Video is never cached.** Feature films are 300MB+; caching them would blow the\norigin quota and evict the metadata the offline shell depends on. The service\nworker caches catalogue JSON (network-first), artwork (cache-first), and the\nshell (precache) — never media.\n\n**Source ranking is codec-first, then largest.** `.mp4` is a container, not a\ncodec: archive.org serves H.264 and MPEG-4 Part 2 in the same extension, and only\nthe `format` field distinguishes them. Within a codec the *largest* file wins,\nbecause `Range` support means the browser fetches only what it plays.\n\nBoth of these are counter-intuitive and both are load-bearing.\n[docs/04-findings.md §4](docs/04-findings.md) has the evidence.\n\n---\n\n## Known limitations\n\nCaptions cannot be displayed (the Archive's media CDN sends no CORS headers, and\ncross-origin `<track>` requires them). No adaptive bitrate — archive.org\npublishes no HLS/DASH. Metadata quality varies because the Archive is\nuser-uploaded. Full list with evidence in\n[docs/04-findings.md §6](docs/04-findings.md).\n\n---\n\n## Documentation\n\n| Doc | Contents |\n|---|---|\n| [01](docs/01-api-discovery-methodology.md) | How to map an API's network surface for static consumption |\n| [02](docs/02-browser-compatibility-matrix.md) | Eight-test battery, runnable snippets, failure meanings |\n| [03](docs/03-static-hosting-architecture.md) | Decision tree, the DRM wall, viable architectures |\n| [04](docs/04-findings.md) | **Measured results for this app** — matrix, limitations, perf |\n\n---\n\n## Licensing\n\nMovieMe is a client. It holds no content.\n\nInternet Archive titles are public domain or otherwise freely distributable per\ntheir item pages. Blender open movies are Creative Commons Attribution —\nSintel, Tears of Steel, Big Buck Bunny, Elephants Dream, and Cosmos Laundromat\nare © Blender Foundation, used under CC-BY.\n\nVerify the rights status of any individual item before redistributing it.\n",
+ "after": null,
+ "diff": "",
+ "summary": "",
+ "proof": null,
+ "plan": {
+  "promise": "The MovieMe app runs on localhost.",
+  "starts_with_code": true,
+  "needs": [
+   {
+    "tool": "node",
+    "version": null,
+    "line": 16
+   }
+  ],
+  "steps": [
+   {
+    "use": "C1",
+    "kind": "run",
+    "text": "npm install",
+    "line": 16,
+    "end": 16,
+    "why": "install project dependencies",
+    "file": null,
+    "address": null
+   },
+   {
+    "use": "C2",
+    "kind": "serve",
+    "text": "npm run dev",
+    "line": 20,
+    "end": 20,
+    "why": "start the development server",
+    "file": null,
+    "address": null
+   }
+  ]
+ },
+ "clean_seconds": 5.3,
+ "walk": {
+  "outcome": "clear",
+  "why": "",
+  "events": [
+   {
+    "kind": "install",
+    "line": 16,
+    "text": "Node.js",
+    "code": 0,
+    "output": "",
+    "seconds": 22.7,
+    "by": "newcomer"
+   },
+   {
+    "kind": "code",
+    "line": 0,
+    "text": "git clone https://github.com/Gacaca6/MovieMe.git",
+    "code": 0,
+    "output": "",
+    "seconds": 0.4,
+    "by": "newcomer"
+   },
+   {
+    "kind": "command",
+    "line": 16,
+    "text": "npm install",
+    "by": "newcomer",
+    "code": 0,
+    "output": "npm warn deprecated glob@11.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n\nadded 421 packages, and audited 422 packages in 6s\n\n112 packages are looking for funding\n  run `npm fund` for details\n\n16 vulnerabilities (1 low, 8 moderate, 5 high, 2 critical)\n\nTo address issues that do not require attention, run:\n  npm audit fix\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.21.5 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice",
+    "seconds": 6.3
+   },
+   {
+    "kind": "command",
+    "line": 20,
+    "text": "npm run dev",
+    "by": "newcomer",
+    "code": null,
+    "output": "> movieme@1.0.0 dev\n> vite\n\n\n  VITE v5.4.21  ready in 182 ms\n\n  ➜  Local:   http://localhost:5173/\n  ➜  Network: use --host to expose",
+    "seconds": 3.2,
+    "ports": [
+     5173
+    ]
+   },
+   {
+    "kind": "visit",
+    "line": 20,
+    "text": "http://localhost:5173",
+    "code": 200,
+    "output": "MovieMe — Open Cinema",
+    "by": "newcomer"
+   }
+  ],
+  "gaps": [],
+  "seconds": 32.8,
+  "page": {
+   "address": "http://localhost:5173",
+   "status": 200,
+   "title": "MovieMe — Open Cinema"
+  }
+ },
+ "result": "clear",
+ "seconds": 39.8,
+ "calls": 1,
+ "models": [
+  "nvidia/nemotron-3.5-super-vl:free"
+ ]
+}
