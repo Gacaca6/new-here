@@ -1,0 +1,120 @@
+{
+ "repo": "Gacaca6/open-syllabus",
+ "commit": "3b1e48ef71d752fcb5caafb27a732d4201f7a143",
+ "when": "2026-12-30T00:18:00+00:00",
+ "before": "<div align=\"center\">\n\n# Open Syllabus\n\n**A quiet, monochrome study library for open courses, guided learning paths, and lectures worth exploring.**\n\nLearn anything. Go deeper. — free, self-paced, and sourced from the educators who publish it.\n\n[![CI](https://github.com/Gacaca6/open-syllabus/actions/workflows/ci.yml/badge.svg)](https://github.com/Gacaca6/open-syllabus/actions/workflows/ci.yml)\n[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)\n[![Node](https://img.shields.io/badge/node-%3E%3D22-339933?logo=node.js&logoColor=white)](https://nodejs.org/)\n[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)\n\n</div>\n\n---\n\nOpen Syllabus brings independent learning material into one searchable, distraction-free\nlibrary. It indexes thousands of open course listings, pairs a hand-curated layer of\nguided starters with them, and plays official lesson sequences through the provider's\nown YouTube embeds — in the order the educator published them.\n\nNo accounts, no tracking, no build step. Your notes, saved courses, and progress stay in\nyour browser.\n\n## Highlights\n\n- **Searchable catalog** with filters for subject, discipline, format, level, time, study\n  location, teaching language, target language, captions, and practice.\n- **Official video sequences.** Matched courses play their full provider-published lesson\n  outline, grouped into the provider's own units/chapters.\n- **Guided starters & learning paths** that sequence selected lessons across providers.\n- **Skill feed** — a shuffled shelf of hand-picked YouTube videos that each teach one\n  concrete skill, from prompt engineering to Photoshop to public speaking. Filter by\n  topic, search, shuffle, mark videos as watched, and resume them from your study space.\n- **A focused player** using the official, privacy-respecting YouTube embed, loaded only\n  when you ask for it.\n- **Personal study space** — save courses, keep a notebook, answer practice prompts, and\n  track progress, all stored locally in your browser.\n- **Source library** for provider materials whose full video sequence is still being\n  traced, so nothing is hidden or overstated.\n\n## Quick start\n\nRequires **Node.js 22+**. There are no package dependencies and no build step.\n\n```sh\ngit clone https://github.com/Gacaca6/open-syllabus.git\ncd open-syllabus\nnpm run dev\n```\n\nOpen <http://127.0.0.1:4173>. Run the tests with `npm test`.\n\nThe app is plain ES modules served from `dist/` and uses hash-based routes, so the\n`dist/` directory deploys to **any static host** without rewrite rules.\n\n## How the catalog works\n\nThe release includes thousands of distinct source listings plus a smaller hand-curated\nlayer. Source-listed items are indexed from the official NPTEL course directory and are\nlabeled as *provider listings* until reviewed individually. Guided starters cover\nselected lessons and link to the provider's full course.\n\n```sh\nnpm run catalog:import     # refresh the NPTEL snapshot\nnpm run catalog:review     # list review decisions\nnpm run catalog:review -- nptel-101101079 approved \"Checked official sequence, lesson availability, and provider attribution\"\nnpm run catalog:review -- nptel-101101079 excluded \"Core lessons are inaccessible\"\nnpm test\n```\n\nThe importer uses a public NPTEL catalog snapshot, excludes active runs and short event\ncategories, deduplicates titles and IDs, and preserves the existing snapshot if a new\nimport yields fewer than 2,000 entries. Review decisions live in `dist/reviews.json` and\nare applied independently of the import. Hand-curated courses and paths live in\n`dist/curated.js`.\n\nVideo sequences are traced from official provider outlines and published as sharded JSON\nunder `dist/video-data/`, so a course loads only the shard it needs. Coverage and\nunresolved listings are recorded honestly in `dist/video-data/coverage.json`.\n\nFor each approval, open the provider page and verify the title, usable lesson sequence,\navailability, access requirements, and attribution. Add language, duration, subtitle, or\nexercise metadata only when the provider supports the claim. Course videos, audio,\nexercises, and transcripts belong to their respective providers.\n\n## Contributing\n\nOpen Syllabus exists to facilitate learning, and it gets better with every review,\naccessibility fix, and clarified doc. Whether you want to verify a course, report broken\nplayback, improve the interface, or propose a learning path — start here:\n\n- [Contributing guide](CONTRIBUTING.md) — setup, code guidelines, catalog reviews, and the\n  pull-request process.\n- [Code of Conduct](CODE_OF_CONDUCT.md) — our commitment to a welcoming community.\n- [Open an issue](https://github.com/Gacaca6/open-syllabus/issues/new/choose) — bug\n  reports and feature requests use guided templates.\n\nGood first contributions: review a provider listing, fix a mobile layout edge case, or\nimprove a practice prompt.\n\n## Privacy & playback\n\nNotes, saved courses, and progress are stored in your browser only. Loading an embedded\nvideo connects your browser to YouTube and uses YouTube's player and policies. Playback\navailability may vary by video and region; every course links back to its official source.\n\n## Research references\n\n| Pattern | Reference |\n| --- | --- |\n| Provider catalogs, normalized records, and source attribution | [OERSI](https://gitlab.com/oersi), [MIT Learn](https://github.com/mitodl/mit-learn), [Class Central](https://www.classcentral.com/about), [Schema.org Course](https://schema.org/Course) |\n| Community lists and guided curricula | [OSSU](https://github.com/ossu/computer-science), [roadmap.sh](https://roadmap.sh/), [CS Video Courses](https://github.com/Developer-Y/cs-video-courses), [Free Programming Books](https://github.com/EbookFoundation/free-programming-books) |\n| Lesson navigation, completion, and a focused player | [Open edX](https://github.com/openedx/frontend-app-learning), [Moodle](https://github.com/moodle/moodle), [Canvas](https://github.com/instructure/canvas-lms), [UnplugLearn](https://unpluglearn.com/), [FreeTube](https://github.com/FreeTubeApp/FreeTube), [Invidious](https://github.com/iv-org/invidious) |\n| Practice and feedback | [freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp), [Oppia](https://github.com/oppia/oppia), [Perseus](https://github.com/Khan/perseus) |\n| Content review and ingestion | [Kolibri](https://github.com/learningequality/kolibri), [Studio](https://github.com/learningequality/studio), [Ricecooker](https://github.com/learningequality/ricecooker) |\n\nThese projects informed the design. Open Syllabus implements its own interface and study\nworkflow. Course sources are credited alongside each listing.\n\n## License\n\n[MIT](LICENSE) © GACACA Godwin. Free to use, modify, and share — please keep the credit to\noriginal course providers intact.",
+ "after": null,
+ "diff": "",
+ "summary": "",
+ "proof": null,
+ "plan": {
+  "promise": "The app runs at http://127.0.0.1:4173",
+  "starts_with_code": true,
+  "needs": [
+   {
+    "tool": "node",
+    "version": "22",
+    "line": 45
+   }
+  ],
+  "steps": [
+   {
+    "use": "C1",
+    "kind": "run",
+    "text": "git clone https://github.com/Gacaca6/open-syllabus.git",
+    "line": 48,
+    "end": 48,
+    "why": "clone the repository",
+    "file": null,
+    "address": null
+   },
+   {
+    "use": "C2",
+    "kind": "run",
+    "text": "cd open-syllabus",
+    "line": 49,
+    "end": 49,
+    "why": "enter the project directory",
+    "file": null,
+    "address": null
+   },
+   {
+    "use": "C3",
+    "kind": "serve",
+    "text": "npm run dev",
+    "line": 50,
+    "end": 50,
+    "why": "start the development server",
+    "file": null,
+    "address": "http://127.0.0.1:4173"
+   }
+  ]
+ },
+ "clean_seconds": 3.3,
+ "walk": {
+  "outcome": "clear",
+  "why": "",
+  "events": [
+   {
+    "kind": "install",
+    "line": 45,
+    "text": "Node.js 22",
+    "code": 0,
+    "output": "",
+    "seconds": 16.3,
+    "by": "newcomer"
+   },
+   {
+    "kind": "command",
+    "line": 48,
+    "text": "git clone https://github.com/Gacaca6/open-syllabus.git",
+    "by": "newcomer",
+    "code": 0,
+    "output": "Cloning into 'open-syllabus'...",
+    "seconds": 0.8
+   },
+   {
+    "kind": "command",
+    "line": 49,
+    "text": "cd open-syllabus",
+    "by": "newcomer",
+    "code": 0,
+    "output": "",
+    "seconds": 0.0
+   },
+   {
+    "kind": "command",
+    "line": 50,
+    "text": "npm run dev",
+    "by": "newcomer",
+    "code": null,
+    "output": "> open-syllabus@0.1.0 dev\n> node scripts/serve.mjs\n\nLocal: http://127.0.0.1:4173",
+    "seconds": 3.2,
+    "ports": [
+     4173
+    ]
+   },
+   {
+    "kind": "visit",
+    "line": 50,
+    "text": "http://127.0.0.1:4173",
+    "code": 200,
+    "output": "Open Syllabus — The self-taught library",
+    "by": "newcomer"
+   }
+  ],
+  "gaps": [],
+  "seconds": 20.6,
+  "page": {
+   "address": "http://127.0.0.1:4173",
+   "status": 200,
+   "title": "Open Syllabus — The self-taught library"
+  }
+ },
+ "result": "clear",
+ "seconds": 25.8,
+ "calls": 1,
+ "models": [
+  "nvidia/nemotron-3.5-super-vl:free"
+ ]
+}
