@@ -1,0 +1,128 @@
+{
+ "repo": "Gacaca6/second-answer",
+ "commit": "dcc694c247033d2c6a0294aeb53b1065781375dc",
+ "when": "2026-12-30T00:20:38+00:00",
+ "before": "# Second Answer\n\nWhen an AI model writes both a program and its tests, the tests can share the program's mistakes. Second Answer shows **where each test's expected value came from**, and catches tests whose claimed source does not hold up.\n\nThis is an early prototype. It has not yet been tried by outside users.\n\n## See the problem\n\n`examples/welch.py` contains a mistake: it computes Student's t statistic where Welch's is wanted. One test asserts what the code returned, so it passes and protects the mistake. The test that asks SciPy fails, as it should.\n\n```\n$ cd examples && pytest --second-answer\n...\n================ second answer ================\n   1  checked against another package\n   1  checked against a rule that must hold\n   1  no outside source given\n        test_welch.py::test_copied_from_the_code\nFAILED test_welch.py::test_matches_scipy\n```\n\n## Use it\n\n```\npip install -e .\n```\n\nMark each test with the source of its answer:\n\n```python\n@second_answer.package(\"scipy.stats.ttest_ind\")     # computed by another package, inside the test\n@second_answer.published(\"Fisher 1925, table 4\")    # printed somewhere a reader can look up\n@second_answer.rule(\"swapping groups flips the sign\")\n@second_answer.unchecked(\"no other tool computes this\")\n```\n\n- `pytest --second-answer` prints the report.\n- `--second-answer-strict` also fails the run if a test gives no source, or gives one that does not hold up.\n- `--second-answer-json report.json` saves it for a reviewer or a bot.\n\nFor `package`, the plugin watches the test run. It reports a test that never calls the function it names, and a circle where the code under test calls that same function itself.\n\n**What it cannot do:** it does not confirm that a citation is real or that a rule is relevant, and it finds only direct circles. A person still has to judge those.\n\n## The skill\n\n`skill/SKILL.md` tells a coding agent how to find an outside answer before it writes a test.\n\n## The benchmark\n\n`benchmark/cases.py` holds eight small programs from different fields. Each has a right version, a version with a realistic mistake, and an outside answer. `test_cases.py` confirms that the right versions match the outside answers on 200 random inputs each, and that the faulty ones do not.\n\n`run_pilot.py` asks an AI model to write tests for the faulty versions, with and without a skill, and counts how many mistakes they catch.\n\n```\ncd benchmark && python run_pilot.py --model sonnet --repeats 3\n```\n\nIt has not been run on a model yet, so there are no results to report. `power.py` shows how large the full study needs to be.\n\nIt runs tests written by a model on your computer, so use a machine where that is acceptable.\n\n## Related work\n\n[rseng-agent-skills](https://github.com/fdiblen/rseng-agent-skills) is a broad set of research software skills. Its testing skill already asks agents to keep reference values and their source in the test. Second Answer checks that this was done.\n\nMIT licence. Written with the help of an AI coding agent.\n",
+ "after": null,
+ "diff": "",
+ "summary": "",
+ "proof": null,
+ "plan": {
+  "promise": "pytest runs in examples and shows the second-answer report",
+  "starts_with_code": false,
+  "needs": [
+   {
+    "tool": "pip",
+    "version": null,
+    "line": 25
+   }
+  ],
+  "steps": [
+   {
+    "use": "C2",
+    "kind": "run",
+    "text": "pip install -e .",
+    "line": 25,
+    "end": 25,
+    "why": "install the project in editable mode",
+    "file": null,
+    "address": null
+   },
+   {
+    "use": "C1",
+    "kind": "run",
+    "text": "cd examples && pytest --second-answer",
+    "line": 12,
+    "end": 12,
+    "why": "run pytest with the plugin in examples",
+    "file": null,
+    "address": null
+   }
+  ]
+ },
+ "clean_seconds": 6.1,
+ "walk": {
+  "outcome": "stopped",
+  "why": "Line 25 did not work, and I found no way past it.",
+  "events": [
+   {
+    "kind": "install",
+    "line": 25,
+    "text": "Python 3",
+    "code": 0,
+    "output": "",
+    "seconds": 26.9,
+    "by": "newcomer"
+   },
+   {
+    "kind": "command",
+    "line": 25,
+    "text": "pip install -e .",
+    "by": "newcomer",
+    "code": 1,
+    "output": "error: externally-managed-environment\n\n× This environment is externally managed\n╰─> To install Python packages system-wide, try apt install\n    python3-xyz, where xyz is the package you are trying to\n    install.\n    \n    If you wish to install a non-Debian-packaged Python package,\n    create a virtual environment using python3 -m venv path/to/venv.\n    Then use path/to/venv/bin/python and path/to/venv/bin/pip. Make\n    sure you have python3-full installed.\n    \n    If you wish to install a non-Debian packaged Python application,\n    it may be easiest to use pipx install xyz, which will manage a\n    virtual environment for you. Make sure you have pipx installed.\n    \n    See /usr/share/doc/python3.12/README.venv for more information.\n\nnote: If you believe this is a mistake, please contact your Python installation or OS distribution provider. You can override this, at the risk of breaking your Python installation or OS, by passing --break-system-packages.\nhint: See PEP 668 for the detailed specification.",
+    "seconds": 0.4
+   },
+   {
+    "kind": "command",
+    "line": 25,
+    "text": "python3 -m venv .venv",
+    "by": "helper",
+    "code": 0,
+    "output": "",
+    "seconds": 2.6
+   },
+   {
+    "kind": "command",
+    "line": 25,
+    "text": ".venv/bin/pip install -e .",
+    "by": "helper",
+    "code": 1,
+    "output": "Obtaining file:///home/sam\nERROR: file:///home/sam does not appear to be a Python project: neither 'setup.py' nor 'pyproject.toml' found.",
+    "seconds": 0.4
+   },
+   {
+    "kind": "command",
+    "line": 25,
+    "text": "cd ~/second-answer/second-answer",
+    "by": "helper",
+    "code": 1,
+    "output": "bash: line 5: cd: /home/sam/second-answer/second-answer: No such file or directory",
+    "seconds": 0.0
+   },
+   {
+    "kind": "command",
+    "line": 25,
+    "text": "cd ~/second-answer",
+    "by": "helper",
+    "code": 1,
+    "output": "bash: line 6: cd: /home/sam/second-answer: No such file or directory",
+    "seconds": 0.0
+   }
+  ],
+  "gaps": [
+   {
+    "kind": "missing_step",
+    "line": 25,
+    "command": "pip install -e .",
+    "output": "error: externally-managed-environment\n\n× This environment is externally managed\n╰─> To install Python packages system-wide, try apt install\n    python3-xyz, where xyz is the package you are trying to\n    install.\n    \n    If you wish to install a non-Debian-packaged Python package,\n    create a virtual environment using python3 -m venv path/to/venv.\n    Then use path/to/venv/bin/python and path/to/venv/bin/pip. Make\n    sure you have python3-full installed.\n    \n    If you wish to install a non-Debian packaged Python application,\n    it may be easiest to use pipx install xyz, which will manage a\n    virtual environment for you. Make sure you have pipx installed.\n    \n    See /usr/share/doc/python3.12/README.venv for more information.\n\nnote: If you believe this is a mistake, please contact your Python installation or OS distribution provider. You can override this, at the risk of breaking your Python installation or OS, by passing --break-system-packages.\nhint: See PEP 668 for the detailed specification.",
+    "why": "Ubuntu 24.04 blocks pip installs into the system Python, and the venv was created in the wrong folder so pip found no project to install. The README should say to create the venv inside the project and activate it before installing.",
+    "rescue": [
+     "cd ~/second-answer",
+     "python3 -m venv .venv",
+     ".venv/bin/pip install -e ."
+    ],
+    "instead": true,
+    "solved": false
+   }
+  ],
+  "seconds": 36.4,
+  "page": null
+ },
+ "result": "stopped",
+ "seconds": 43.8,
+ "calls": 4,
+ "models": [
+  "nvidia/nemotron-3.5-super-vl:free"
+ ]
+}
